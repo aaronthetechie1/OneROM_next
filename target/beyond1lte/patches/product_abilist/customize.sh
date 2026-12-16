@@ -20,11 +20,6 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/bin/prepare_param.sh"
 
 DECODE_APK "system" "system/framework/framework.jar"
 bash "$MODPATH/app-overrides/stage-helper.sh" "$MODPATH/app-overrides" "$APKTOOL_DIR/system/framework/framework.jar" || exit 1
-DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
-python3 "$MODPATH/app-overrides/patch-resolution.py" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes3" || exit 1
-python3 "$MODPATH/settings-native/prepare.py" "$MODPATH/settings-native" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" || exit 1
-python3 "$MODPATH/settings-native/patch_bixby.py" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/smali_classes5" || exit 1
-python3 "$MODPATH/patch_nfc.py" "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk" || exit 1
 SOURCE_BUILD_ID="$(GET_PROP "$WORK_DIR/system/system/build.prop" "ro.build.version.incremental")"
 [[ -z "$SOURCE_BUILD_ID" ]] && SOURCE_BUILD_ID="S721BXXSFEZJ1"
 BUILD_DISPLAY_ID="OneROM Delta $ROM_VERSION ($TARGET_CODENAME) ($SOURCE_BUILD_ID) $(date +%Y%m%d)"
