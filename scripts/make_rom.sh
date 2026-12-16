@@ -52,9 +52,13 @@ PREPARE_SCRIPT()
             "--release")
                 export DEBUG=false
                 ;;
+            "--smart-build" | "--keep-smart-build-files")
+                export SMART_BUILD=true
+                ;;
             *)
                 echo "Usage: make_rom [options]"
                 echo " -f, --force : Force build"
+                echo " --smart-build | --keep-smart-build-files : Cache and reuse unchanged partition images"
                 echo " --no-rom-zip : Do not build ROM zip"
                 echo " --debug : Enable early ADB & USB debugging for testing"
                 echo " --release : Production release (USB debugging off by default)"
