@@ -14,16 +14,23 @@ import zipfile
 
 def patch_apex(apex_path):
     print(f"[*] Patching Bluetooth APEX: {apex_path}")
+    with zipfile.ZipFile(apex_path, "r") as zf:
+        info = zf.getinfo("apex_payload.img")
+        local_header_offset = info.header_offset
+        payload_len = info.file_size
+        cd_start = zf.start_dir
+
     with open(apex_path, "r+b") as f:
         # 1. Local file header check for apex_payload.img
+        f.seek(local_header_offset)
         sig = f.read(4)
         if sig != b"\x50\x4b\x03\x04":
             print("[-] Error: Not a valid ZIP file")
             return False
 
-        f.seek(26)
+        f.seek(local_header_offset + 26)
         fn_len, extra_len = struct.unpack("<HH", f.read(4))
-        payload_offset = 30 + fn_len + extra_len
+        payload_offset = local_header_offset + 30 + fn_len + extra_len
 
         # 2. Patch sites
         # Site 1: btif_a2dp_audio_interface_start_session (0x679060)
@@ -59,7 +66,6 @@ def patch_apex(apex_path):
             print(f"[-] Warning: Site 2 bytes unexpected: {cur2.hex()}")
 
         # 3. Recalculate CRC32
-        payload_len = 28180480
         f.seek(payload_offset)
         payload_data = f.read(payload_len)
         if len(payload_data) != payload_len:
@@ -70,17 +76,11 @@ def patch_apex(apex_path):
         print(f"[+] Computed new payload CRC32: {hex(new_crc)}")
 
         # 4. Write CRC32 into local header
-        f.seek(14)
+        f.seek(local_header_offset + 14)
         f.write(struct.pack("<I", new_crc))
 
         # 5. Locate central directory header for apex_payload.img
-        f.seek(0, 2)
-        file_size = f.tell()
-
-        # Search from start_dir
-        f.seek(0)
-        zf = zipfile.ZipFile(f, "r")
-        cd_offset = zf.start_dir
+        cd_offset = cd_start
 
         f.seek(cd_offset)
         cd_sig = f.read(4)
