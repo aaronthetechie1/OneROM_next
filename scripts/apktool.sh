@@ -169,8 +169,13 @@ DECODE()
     # baksmali manually as apktool will by default use minSdkVersion when available
     # instead of the actual DEX format version used in the input apk
     if [[ "$INPUT_FILE" == *services.jar* ]]; then
-        EVAL "baksmali d -a 36 --ac false --di false -j \"$THREAD_COUNT\" -l -o \"$OUTPUT_PATH/smali\" --sl \"$INPUT_FILE\"/classes.dex" &
-        EVAL "baksmali d -a 36 --ac false --di false -j \"$THREAD_COUNT\" -l -o \"$OUTPUT_PATH/smali_classes2\" --sl \"$INPUT_FILE\"/classes.dex/2" &
+        if baksmali list dex "$INPUT_FILE" 2>/dev/null | grep -q '^classes\.dex/0$'; then
+            EVAL "baksmali d -a 36 --ac false --di false -j \"$THREAD_COUNT\" -l -o \"$OUTPUT_PATH/smali\" --sl \"$INPUT_FILE\"/classes.dex/0" &
+            EVAL "baksmali d -a 36 --ac false --di false -j \"$THREAD_COUNT\" -l -o \"$OUTPUT_PATH/smali_classes2\" --sl \"$INPUT_FILE\"/classes.dex/1" &
+        else
+            EVAL "baksmali d -a 36 --ac false --di false -j \"$THREAD_COUNT\" -l -o \"$OUTPUT_PATH/smali\" --sl \"$INPUT_FILE\"/classes.dex" &
+            EVAL "baksmali d -a 36 --ac false --di false -j \"$THREAD_COUNT\" -l -o \"$OUTPUT_PATH/smali_classes2\" --sl \"$INPUT_FILE\"/classes.dex/2" &
+        fi
         wait $(jobs -p) || exit 1
         echo -n "35" > "$OUTPUT_PATH/dex_api_version"
         find "$OUTPUT_PATH" -maxdepth 1 -type f -name "*.dex" -delete
