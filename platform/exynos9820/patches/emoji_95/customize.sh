@@ -7,5 +7,5 @@ SET_METADATA "system" "system/fonts_95" 0 0 755 "u:object_r:system_file:s0"
 while IFS= read -r f; do
     rel="${f#$WORK_DIR/system/}"
     SET_METADATA "system" "$rel" 0 0 644 "u:object_r:system_file:s0"
-done < <(find "$WORK_DIR/system/system/fonts_95" -type f)
+done < <(find "$WORK_DIR/system/system/fonts_95" \( -type f -o -type l \))
 LOG_STEP_OUT
