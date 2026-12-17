@@ -370,6 +370,20 @@ def prepare(module, decoded):
             utils_path.write_text(new_source, encoding="utf-8")
             print("  + Patched Utils.getResourceId (prevent NotFoundException)")
 
+    # 19. Hook native SoftwareInfoSettings.onStart() for OneROM banner without overwriting 9.0 res IDs
+    for sw_path in decoded.glob("smali*/com/samsung/android/settings/deviceinfo/softwareinfo/SoftwareInfoSettings.smali"):
+        source = sw_path.read_text(encoding="utf-8")
+        if "OneROMHelper;->buildSoftwareInfoScreen" not in source:
+            anchor = "    invoke-super {p0}, Lcom/android/settings/dashboard/DashboardFragment;->onStart()V"
+            hook = (
+                anchor
+                + "\n\n    invoke-static {p0}, Lcom/android/settings/OneROMHelper;->buildSoftwareInfoScreen(Landroidx/preference/PreferenceFragmentCompat;)V"
+                + "\n\n    invoke-static {p0}, Lcom/android/settings/OneROMExtras;->scrollToTop(Ljava/lang/Object;)V"
+            )
+            if anchor in source:
+                sw_path.write_text(source.replace(anchor, hook, 1), encoding="utf-8")
+                print("  + Hooked native SoftwareInfoSettings.onStart()")
+
     print("[+] prepare.py: OneROM Delta 9.0 SecSettings customization completed successfully")
 
 

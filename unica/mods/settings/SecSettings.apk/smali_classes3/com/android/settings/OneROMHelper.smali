@@ -1431,15 +1431,6 @@
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
-    .line 531
-    const-string v4, "Show One UI 9.5 Headline pill in status bar"
-
-    const-string v2, "onerom_headline_pill"
-
-    const-string v3, "Status bar Headline pill"
-
-    invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
-
     return-void
 .end method
 
@@ -2819,11 +2810,11 @@
     const-string v1, "Screenshot"
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
-    if-eqz v1, :cond_c_power
+    if-eqz v1, :cond_c_powe
     const-string v1, "screenshot"
     goto :goto_action_done
 
-    :cond_c_power
+    :cond_c_powe
     const-string v1, "Power menu"
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
