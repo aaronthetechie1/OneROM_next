@@ -2824,7 +2824,7 @@ new file mode 100644
 index 0000000..30b9376
 --- /dev/null
 +++ b/smali_classes4/com/android/systemui/wallpaper/tilt/TiltColorController$3.smali
-@@ -0,0 +1,326 @@
+@@ -0,0 +1,328 @@
 +.class Lcom/android/systemui/wallpaper/tilt/TiltColorController$3;
 +.super Ljava/lang/Object;
 +.source "TiltColorController.java"
@@ -2895,6 +2895,8 @@ index 0000000..30b9376
 +    invoke-static {p1}, Lcom/android/systemui/wallpaper/tilt/TiltColorController;->access$100(Lcom/android/systemui/wallpaper/tilt/TiltColorController;)Lcom/android/systemui/wallpaper/tilt/SequentialAnimator;
 +
 +    move-result-object p1
++
++    if-eqz p1, :cond_5
 +
 +    invoke-virtual {p1}, Lcom/android/systemui/wallpaper/tilt/SequentialAnimator;->isRunning()Z
 +
