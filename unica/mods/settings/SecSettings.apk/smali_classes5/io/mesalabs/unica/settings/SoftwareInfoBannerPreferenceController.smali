@@ -236,7 +236,7 @@
 
     const/4 p0, 0x0
 
-    return-object p0
+    return p0
 .end method
 
 .method public bridge synthetic setValue(Lcom/samsung/android/settings/cube/ControlValue;)Lcom/samsung/android/settings/cube/ControlResult;
