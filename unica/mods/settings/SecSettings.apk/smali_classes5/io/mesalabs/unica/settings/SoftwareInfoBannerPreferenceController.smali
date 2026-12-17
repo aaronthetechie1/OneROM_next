@@ -169,15 +169,15 @@
 
     if-eqz v0, :cond_0
 
-    iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+    iget-object v0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
 
-    if-eqz p0, :cond_0
+    if-eqz v0, :cond_0
 
-    const-string p1, "io.mesalabs.unica.settings.UnicaSettingsFragment"
+    const-string v1, "io.mesalabs.unica.settings.UnicaSettingsFragment"
 
-    const-string v0, "OneROM Delta 9.0"
+    const-string p0, "OneROM Delta 9.0"
 
-    invoke-static {p0, p1, v0}, Lcom/android/settings/OneROMHelper;->openSubSettings(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v1, p0}, Lcom/android/settings/OneROMHelper;->openSubSettings(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
     const/4 p0, 0x1
 
