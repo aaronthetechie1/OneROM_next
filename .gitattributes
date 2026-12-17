@@ -35,6 +35,9 @@ target/r8s/patches/vendor/vendor/** binary
 
 # Kernel / boot images must never be line-ending converted
 *.img binary
+*.ttf binary
+*.otf binary
+*.ttc binary
 target/*/kernel/boot.img binary
 target/*/kernel/dtb.img binary
 target/*/kernel/dtbo.img binary
