@@ -201,8 +201,8 @@ GPIS_EOF
 fi
 
 # HWC virtual display for smoother screen recording + /dev/jsqz permissions for camera JPEG squeezer
-LOG_STEP_IN "- Enabling HWC virtual display and /dev/jsqz access"
-SET_PROP "vendor" "debug.sf.enable_hwc_vds" "1"
+LOG_STEP_IN "- Disabling HWC virtual display (fixes scrcpy/screenshots) and /dev/jsqz access"
+SET_PROP "vendor" "debug.sf.enable_hwc_vds" "0"
 if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
     grep -q '^/dev/jsqz' "$WORK_DIR/vendor/ueventd.rc" || \
         echo "/dev/jsqz                 0660   mediacodec     camera" >> "$WORK_DIR/vendor/ueventd.rc"
