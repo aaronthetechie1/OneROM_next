@@ -1,5 +1,5 @@
 From 525e412cc26f5f06f07b514b82de6caaae5388bb Mon Sep 17 00:00:00 2001
-From: aaronthetechie1 <aaronbildstein@gmx.de>
+From: aaronthetechie1 <aarongithub@gmx.de>
 Date: Fri, 20 Nov 2026 23:37:41 +0100
 Subject: [PATCH] Guard FilterDetailBigSliderView against zero step
  divide-by-zero
