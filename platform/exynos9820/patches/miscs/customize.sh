@@ -41,6 +41,8 @@ LOG_STEP_OUT
 
 LOG_STEP_IN "- Setting SF flags and UI performance optimizations"
 SET_PROP "vendor" "debug.sf.latch_unsignaled" "1"
+SET_PROP "product" "ro.dalvik.vm.enable_uffd_gc" "false"
+SET_PROP "system" "ro.dalvik.vm.enable_uffd_gc" "false"
 SET_PROP "vendor" "debug.sf.enable_gl_backpressure" "0"
 SET_PROP "vendor" "debug.sf.disable_backpressure" "1"
 SET_PROP "vendor" "renderthread.skia.reduceopstasksplitting" "true"
