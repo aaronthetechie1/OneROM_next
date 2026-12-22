@@ -141,7 +141,7 @@ The final flashable package will be created in `out/OneROM_Delta_9.0.2.0_..._bey
 - **Rodrigo Brown / @rodrigonbrown-rgb**: For stellarRom, Galaxy S10+ (`beyond2lte`) bringup patches, dual front camera punch-hole assets, and Exynos 9820 platform optimizations.
 - **KernelSU Next Team**: For modern root support on Android 17.
 - **OneROM Contributors & @DaManMikey**: For the OneROM port, patches, and native One UI 9 adaptation.
-- **Aaron / @aaronthetechie1**: Co-maintainer for `OneKernel+ 4.14.357` (`9820_kernel`), `uclamp`/`schedutil` performance tuning, Bixby remapping, `faced` & camera/KnoxPatch fixes, and German localisation.
+- **Aaron / @aaronthetechie1**: Co-maintainer for One UI 9 (`beyond1lte`), `OneKernel+ 4.14.357` (`9820_kernel`), Mobile Hotspot (`dnsmasq`) fix, `uclamp`/`schedutil` performance tuning, Face Unlock (`faced` & `imageCropper`), camera/KnoxPatch fixes, Bixby remapping, and German localisation.
 
 ---
 
