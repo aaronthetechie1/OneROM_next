@@ -1,0 +1,6 @@
+# Set uclamp defaults for Exynos 9820 OneKernel+ on One UI 9
+on property:sys.boot_completed=1
+    write /dev/cpuctl/top-app/cpu.uclamp.min 15
+    write /dev/cpuctl/top-app/cpu.uclamp.max max
+    write /dev/cpuctl/background/cpu.uclamp.max 30
+    write /dev/cpuctl/system-background/cpu.uclamp.max 35
