@@ -220,7 +220,7 @@ def prepare(module, decoded):
         rep = (
             r"\1    .locals 2\n"
             r'    const-string v0, "ro.build.display.id"\n'
-            r'    const-string v1, "OneROM Delta 9.0.1.1 (S721BXXSFEZJ1)"\n'
+            r'    const-string v1, "OneROM Delta 9.0.2.0 (S721BXXSGEZK1)"\n'
             r"    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n"
             r"    move-result-object v0\n"
             r"    return-object v0\n\3"

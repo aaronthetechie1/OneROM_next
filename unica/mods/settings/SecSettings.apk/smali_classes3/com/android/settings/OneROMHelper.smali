@@ -1604,7 +1604,7 @@
 
     const-string v3, "ROM version"
 
-    const-string v4, "Delta 9.0.1.1"
+    const-string v4, "Delta 9.0.2.0"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -2801,7 +2801,7 @@
     .line 655
     const-string v0, "onerom_changelog_dialog_msg"
 
-    const-string v1, "OneROM Delta 9.0.1.1 (Android 17)\nBuild: S721BXXSFEZJ1 \u2022 Exynos 9820\nKernel: OneKernel+ (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Delta 9.0.1.1:\n\u2022 Switched to 9.5-style native OneROM Settings\n\u2022 Backported KernelSU init.ksu.rc & Manager v3.4.2\n\u2022 Added Smart Build cache & SurfaceFlinger pacing\n\u2022 Fixed Mobile Hotspot dnsmasq on Linux 4.14\n\u2022 Ported S10 Face Unlock & MotionPhoto fixes"
+    const-string v1, "OneROM Delta 9.0.2.0 (Android 17)\nBuild: S721BXXSGEZK1 \u2022 Exynos 9820\nKernel: OneKernel+ (Linux 4.14.357-openela)\nKernelSU: 3.4.2\n\nChanges in Delta 9.0.2.0:\n\u2022 OneKernel+ 4.14.357 with uclamp, EMS, schedutil & +3\u00b0C SIOP thresholds\n\u2022 Fixed faced FORTIFY mutex abort & restored saiv/imageCropper\n\u2022 Re-enabled KnoxPatch (rebased onto CrewSpoof & S721BXXSGEZK1)\n\u2022 Expanded Bixby key actions, German localisation & Quick Reboot fix"
 
     invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

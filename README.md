@@ -98,7 +98,7 @@ A fully native Samsung One UI 9 port for the Samsung Galaxy S10 LTE, built from 
    - Tap **Advanced** -> **ADB Sideload** -> Swipe to Start Sideload (or run `adb shell twrp sideload`).
 2. Flash the ROM package:
    ```bash
-   adb sideload OneROM_Delta_9.0.0.1_20261105-4_beyond1lte-sign.zip
+   adb sideload OneROM_Delta_9.0.2.0_20261222_beyond1lte-sign.zip
    ```
 3. Once flashing completes successfully, tap **Reboot System**.
    *(First boot takes approximately 2-4 minutes while Android 17 initializes).*
@@ -128,7 +128,7 @@ bash scripts/make_rom.sh -f
 - `-f, --force` : Force complete re-execution and re-packaging of the ROM.
 - `--no-rom-zip` : Extracts and patches partitions without assembling the flashable zip.
 
-The final flashable package will be created in `out/OneROM_Delta_9.0.0.1_..._beyond1lte-sign.zip`.
+The final flashable package will be created in `out/OneROM_Delta_9.0.2.0_..._beyond1lte-sign.zip`.
 
 ---
 

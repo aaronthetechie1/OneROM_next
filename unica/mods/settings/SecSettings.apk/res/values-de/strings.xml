@@ -196,5 +196,5 @@
     <string name="onerom_cancel">Abbrechen</string>
     <string name="onerom_save">Speichern</string>
     <string name="onerom_changelog_dialog_title">OneROM-Delta-9.0-Änderungsprotokoll</string>
-    <string name="onerom_changelog_dialog_msg">OneROM Delta 9.0.1.1 (Android 17)\nBuild: S721BXXSFEZJ1 • Exynos 9820\nKernel: OneKernel+ (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nÄnderungen in Delta 9.0.1.1:\n• Auf native OneROM-Einstellungen im 9.5-Stil umgestellt\n• KernelSU init.ksu.rc &amp; Manager v3.4.2 rückportiert\n• Smart-Build-Cache &amp; SurfaceFlinger-Pacing hinzugefügt\n• Mobilen Hotspot (dnsmasq) unter Linux 4.14 behoben\n• S10 Face-Unlock- &amp; MotionPhoto-Korrekturen portiert</string>
+    <string name="onerom_changelog_dialog_msg">OneROM Delta 9.0.2.0 (Android 17)\nBuild: S721BXXSGEZK1 • Exynos 9820\nKernel: OneKernel+ (Linux 4.14.357-openela)\nKernelSU: 3.4.2\n\nÄnderungen in Delta 9.0.2.0:\n• OneKernel+ 4.14.357 mit uclamp, EMS, schedutil &amp; +3 °C SIOP-Schwellen\n• faced-FORTIFY-Mutex-Abort behoben &amp; saiv/imageCropper wiederhergestellt\n• KnoxPatch reaktiviert (auf CrewSpoof &amp; S721BXXSGEZK1 angepasst)\n• Erweiterte Bixby-Aktionen, deutsche Übersetzung &amp; Quick-Reboot-Fix</string>
 </resources>
