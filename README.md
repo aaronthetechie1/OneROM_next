@@ -29,17 +29,17 @@ A fully native Samsung One UI 9 port for the Samsung Galaxy S10 LTE, built from 
   - 60 Hz display and cutout geometry tailored for the S10 right-side hole-punch display.
   - Extra Dim, AppLock, Samsung Camera, and restored FotaAgent.
 - **OneKernel 9.0 Integration**:
-  - Based on Creeeeger's overclocked ExtremeKRNL 2.6.5 base (`openela-rc1` 4.14.356).
-  - CPU big-cluster overclock up to 3.04 GHz and GPU frequency optimizations.
-  - Integrated KernelSU Next (v3.2.0) root management.
-  - Upstream Kernel Source Reference: [https://github.com/Creeeeger/9820_kernel](https://github.com/Creeeeger/9820_kernel).
+  - Based on Creeeeger's overclocked ExtremeKRNL base (`openela` 4.14.357) with `uclamp`, EMS, and `schedutil` optimisations.
+  - CPU big-cluster overclock and GPU frequency optimisations, plus persistent `top-app` `uclamp` tuning.
+  - Integrated KernelSU Next (v3.4.2) root management.
+  - Kernel Source: [https://github.com/aaronthetechie1/9820_kernel](https://github.com/aaronthetechie1/9820_kernel) (upstream: [https://github.com/Creeeeger/9820_kernel](https://github.com/Creeeeger/9820_kernel)).
 - **OneROM Custom Settings & Features**:
-  - **Static S10 Banner**: High-resolution authentic Galaxy S10 wallpaper banner in `About phone` and `Software information`.
-  - **OneROM Settings**: Dedicated portal accessible via `Settings -> Software information -> ROM Settings`.
+  - **Animated S10 Banner**: Authentic Galaxy S10 wallpaper banner in `Software information` and `OneROM Settings`.
+  - **OneROM Settings**: Dedicated portal accessible via `Settings -> Software information -> ROM Settings` (with full English and German localisation).
   - **UI Settings**: Fullscreen AOD toggle (display lockscreen wallpaper on Always On Display), custom device name, custom banner text, and optional Vulkan UI renderer toggle.
-  - **Spoof & Privacy Settings**: Masking for IMEI, serial number, and phone number (`********`), with automatic restart directly into `About phone` upon modification.
+  - **Spoof & Privacy Settings**: Masking for IMEI, serial number, and phone number (`********`), plus Play Integrity Fix & Keybox controls.
   - **Multi-User Support**: Full multi-user profiles and guest account management (up to 4 switchable users).
-  - **Hardware Bixby Remapping**: Built-in Bixby key action activity.
+  - **Hardware Bixby Remapping**: Customisable single, double, and long-press actions (Assistant, Camera, Flashlight, Screenshot, Play/Pause, Routines, and custom app picker).
 - **Multimedia & Video Streaming**:
   - Patched `libstagefright.so` FORTIFY buffer check in `ACodec::reconfigEncoder4OtherApps`.
   - Full hardware video encoding support (`scrcpy` display mirroring, native screen recording, VoIP).
@@ -141,6 +141,7 @@ The final flashable package will be created in `out/OneROM_Delta_9.0.0.1_..._bey
 - **Rodrigo Brown / @rodrigonbrown-rgb**: For stellarRom, Galaxy S10+ (`beyond2lte`) bringup patches, dual front camera punch-hole assets, and Exynos 9820 platform optimizations.
 - **KernelSU Next Team**: For modern root support on Android 17.
 - **OneROM Contributors & @DaManMikey**: For the OneROM port, patches, and native One UI 9 adaptation.
+- **Aaron / @aaronthetechie1**: Co-maintainer for `OneKernel+ 4.14.357` (`9820_kernel`), `uclamp`/`schedutil` performance tuning, Bixby remapping, `faced` & camera/KnoxPatch fixes, and German localisation.
 
 ---
 

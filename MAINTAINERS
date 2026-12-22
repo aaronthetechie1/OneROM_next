@@ -3,6 +3,7 @@ List of maintainers
 
 Galaxy S10 LTE (Exynos, beyond1lte)
 M: mikey <@DaManMikey>
+M: Aaron <@aaronthetechie1>
 S: Maintained
 F: target/beyond1lte/*
 F: platform/exynos9820/*

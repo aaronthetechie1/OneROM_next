@@ -1,5 +1,34 @@
 # OneROM Changelog
 
+# 9.0.2.0 (Upcoming / `seventeen`)
+- Kernel, Thermal & Performance:
+  - Switched default kernel to `OneKernel+` (`4.14.357-openela`, 806 MHz GPU OC) with `uclamp`, EMS, and `schedutil` optimisations, plus persistent `top-app` `uclamp` defaults (`min 35%`) on boot.
+  - Backported KernelSU Next `init.ksu.rc` and updated KernelSU Next Manager to `v3.4.2` (`33327`).
+  - Integrated `#21` `cpufreq` suspend power-off fix and slightly raised SIOP thermal throttling thresholds (`+3°C`) for `beyond1lte` / `beyond2lte`.
+  - Disabled `ro.dalvik.vm.enable_uffd_gc` to prevent `HeapTaskDaemon` `SIGABRT` crashes and enabled `SurfaceFlinger` `latch_unsignaled`.
+  - Fixed `boot.img` ramdisk corruption by preserving binary line endings for `*.img`.
+- Face Unlock & Biometrics:
+  - Ported native Galaxy S10 Face Unlock (`faced` + `BioFaceService` + `S10FaceHal` + `libface_shim.so`) using direct `SurfaceView` preview.
+  - Fixed `faced` (`FaceWorkerMgr`) `FORTIFY: pthread_mutex_destroy` `SIGABRT` crash via `libface_shim.so` and `LD_PRELOAD`.
+  - Restored `system/saiv/imageCropper` (`sce_detector_cnn.tflite`) in `stock_blobs` to resolve `com.samsung.faceservice` `SIGSEGV` crashes.
+  - Disabled optical UDFPS mask on ultrasonic S10 (`beyond1lte`).
+- Camera, Media & Display:
+  - Fixed native One UI 9.0 `SamsungCamera` (1x, flash, filters), `PhotoHDR` / `GalleryLR`, screenshot GPU crash, camera freeze, and enabled `image_codec.samsung.v2`.
+  - Fixed `MotionPhoto` OMX encoders (`S10AppCodeOverrides` allowlist + `COLOR_FormatSurface`) and skipped `CodecSolution` AIDL wait in `libcodecsolutionhelper_vendor.so`.
+  - Fixed `scrcpy` Hardware Composer Virtual Display (HWC VDS).
+  - Restored S10 wallpaper tilt effect (`TiltColorController` null guard + `ImageEngine` `.source` hash for `S721BXXSGEZK1`).
+  - Added One UI 9.5 Emojis toggle in ROM UI settings using `/system/fonts_95` directory bind-mount and restored uncorrupted `SamsungColorEmoji_95.ttf`.
+- Connectivity, System & KnoxPatch:
+  - Fixed Mobile Hotspot `dnsmasq` launch & pidfile on Linux 4.14.
+  - Re-enabled `KnoxPatch` (`SamsungPropsHooks` rebased onto `CrewSpoof`, `AttestParameterSpec$Builder` & `DarManagerService` updated for `S721BXXSGEZK1`).
+- Settings, Localisation & Bixby:
+  - Switched 9.0 Settings to 9.5-style `unica/mods/settings` setup with animated OneROM banner and removed incompatible 9.5 `SecMyDeviceInfoFragment` smali (`VerifyError` fix).
+  - Fixed `SecSettings` search `AbstractMethodError` on One UI 9.0 and Quick Reboot `UnsupportedOperationException` in `OneROMHelper`.
+  - Expanded Bixby key actions with trigger mode, custom app picker, and Samsung Routines launch.
+  - Added full German localisation (`values-de`) and replaced hardcoded English UI strings across `SecSettings.apk`.
+- Build System & Tooling:
+  - Added Smart Build cache, `apktool` `--no-debug-info` / `-j` fixes, `smali` 3.0.10 0-indexed container dex support in `services.jar`, dynamic `apex_payload.img` size reading in `patch_bluetooth_apex.py`, `d8` SDK fallback, `flock` metadata guard, `s10-app-overrides` contexts, and `fuse.erofs` userspace fallback.
+
 # 9.0.1.1
 - Production Release Mode:
   - Transitioned from development debug mode to optimized release build (ro.debuggable=0, persist.service.adb.enable=0, ro.adb.secure=1).

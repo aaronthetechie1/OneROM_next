@@ -34,9 +34,9 @@ This document tracks verified active issues and bug hunting targets for **OneROM
 
 ### 5. Settings Search Bar Crash
 - **Devices**: Galaxy S10 (`beyond1lte`), Galaxy S10+ (`beyond2lte`).
-- **Symptom**: Tapping into or searching terms inside Settings search may occasionally cause `com.android.settings` to crash.
-- **Root Cause**: Indexing inconsistency in dynamic search provider databases when parsing certain ported One UI 8 / 7 preference controllers.
-- **Status**: Under active investigation.
+- **Symptom**: Tapping into or searching terms inside Settings search could cause `com.android.settings` / `SecSettingsIntelligence` to crash.
+- **Root Cause**: Indexing inconsistency and `MANAGE_APP_OPS_MODES` `SecurityException` in `SecSettingsIntelligence`.
+- **Status**: Resolved in `9.0.1.1` (bypassed `MessageAppFilter` role-grant invocation and restored `DevicePolicyResourcesUtils` lookup protection).
 
 ### 6. Bootloader Unlocked Warning on Boot
 - **Devices**: All Exynos 9820 models.
@@ -108,9 +108,6 @@ adb shell getprop > props.txt
 
 ### 3. Submission
 Attach your generated log files (`logcat.txt`, `crash_dumps.txt`) along with the step-by-step description to the Telegram testing group or submit an issue on the GitHub repository.
-
-4. **Browser**
-   - Using the browser causes a soft reboot.
 
 ---
 
