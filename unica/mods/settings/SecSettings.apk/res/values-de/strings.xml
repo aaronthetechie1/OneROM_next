@@ -265,4 +265,12 @@
     <string name="onerom_restart_sysui_title">System-UI neu starten</string>
     <string name="onerom_restart_sysui_msg">System-UI jetzt neu starten, um die Änderung der Statusleisten-Headline anzuwenden?</string>
     <string name="onerom_restart_now">Jetzt neu starten</string>
+    <string name="onerom_changelog_9020_kernel_title">Kernel, Thermal &amp; Leistung</string>
+    <string name="onerom_changelog_9020_kernel_summary">OneKernel+ 4.14.357-openela mit uclamp-, EMS- &amp; schedutil-Optimierungen, persistenten top-app-uclamp-Defaults, KernelSU Next v3.4.2, #21 cpufreq-Suspend-Fix und +3 °C SIOP-Thermalschwellen.</string>
+    <string name="onerom_changelog_9020_camera_title">Face Unlock, Kamera &amp; Medien</string>
+    <string name="onerom_changelog_9020_camera_summary">S10 Face Unlock mit FORTIFY-Mutex- &amp; imageCropper-Fixes portiert, image_codec.samsung.v2, MotionPhoto COLOR_FormatSurface, scrcpy HWC VDS sowie Wallpaper-Tilt wiederhergestellt.</string>
+    <string name="onerom_changelog_9020_system_title">Konnektivität, System &amp; KnoxPatch</string>
+    <string name="onerom_changelog_9020_system_summary">Mobilen Hotspot (dnsmasq) unter Linux 4.14 behoben, KnoxPatch für S721BXXSGEZK1 reaktiviert, uffd_gc gegen HeapTaskDaemon-Crashes deaktiviert und One-UI-9.5-Emoji-Schalter hinzugefügt.</string>
+    <string name="onerom_changelog_9020_settings_title">Einstellungen, Bixby &amp; Übersetzung</string>
+    <string name="onerom_changelog_9020_settings_summary">Auf OneROM-Einstellungen im 9.5-Stil mit animiertem Banner umgestellt, Search- &amp; Quick-Reboot-Crashes behoben, Bixby-Aktionen erweitert (Routinen &amp; App-Auswahl) und deutsche Übersetzung ergänzt.</string>
 </resources>

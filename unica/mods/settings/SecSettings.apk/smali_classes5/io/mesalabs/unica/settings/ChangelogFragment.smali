@@ -55,6 +55,133 @@
 
     const/4 v2, 0x0
 
+    # --- Category: OneROM Delta 9.0.2.0 ---
+    new-instance v0, Landroidx/preference/PreferenceCategory;
+
+    invoke-direct {v0, p2}, Landroidx/preference/PreferenceCategory;-><init>(Landroid/content/Context;)V
+
+    const-string v1, "OneROM Delta 9.0.2.0"
+
+    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {p1, v0}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
+
+    # 9.0.2.0 Item 1: Kernel, Thermal & Performance
+    new-instance v1, Landroidx/preference/Preference;
+
+    invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
+
+    const-string v3, "onerom_changelog_9020_kernel_title"
+
+    const-string v4, "Kernel, Thermal & Performance"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
+
+    const-string v3, "onerom_changelog_9020_kernel_summary"
+
+    const-string v4, "OneKernel+ 4.14.357-openela with uclamp, EMS & schedutil optimisations, persistent top-app uclamp defaults, KernelSU Next v3.4.2, #21 cpufreq suspend fix, and +3\u00b0C SIOP thermal thresholds."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v0, v1}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
+
+    # 9.0.2.0 Item 2: Face Unlock, Camera & Media
+    new-instance v1, Landroidx/preference/Preference;
+
+    invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
+
+    const-string v3, "onerom_changelog_9020_camera_title"
+
+    const-string v4, "Face Unlock, Camera & Media"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
+
+    const-string v3, "onerom_changelog_9020_camera_summary"
+
+    const-string v4, "Ported S10 Face Unlock with FORTIFY mutex & imageCropper fixes, enabled image_codec.samsung.v2, MotionPhoto COLOR_FormatSurface, scrcpy HWC VDS, and restored Wallpaper Tilt."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v0, v1}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
+
+    # 9.0.2.0 Item 3: Connectivity, System & KnoxPatch
+    new-instance v1, Landroidx/preference/Preference;
+
+    invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
+
+    const-string v3, "onerom_changelog_9020_system_title"
+
+    const-string v4, "Connectivity, System & KnoxPatch"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
+
+    const-string v3, "onerom_changelog_9020_system_summary"
+
+    const-string v4, "Fixed Mobile Hotspot dnsmasq on Linux 4.14, re-enabled KnoxPatch for S721BXXSGEZK1, disabled uffd_gc to prevent HeapTaskDaemon crashes, and added One UI 9.5 Emojis toggle."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v0, v1}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
+
+    # 9.0.2.0 Item 4: Settings, Bixby & Localisation
+    new-instance v1, Landroidx/preference/Preference;
+
+    invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
+
+    invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
+
+    const-string v3, "onerom_changelog_9020_settings_title"
+
+    const-string v4, "Settings, Bixby & Localisation"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
+
+    const-string v3, "onerom_changelog_9020_settings_summary"
+
+    const-string v4, "Switched to 9.5-style OneROM Settings with animated banner, fixed Search & Quick Reboot crashes, expanded Bixby key actions (Routines & custom app picker), and added German localisation."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
+
+    invoke-virtual {v0, v1}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
+
     # --- Category: OneROM 9.0.1.0 (Unified S10 & S10+) ---
     new-instance v0, Landroidx/preference/PreferenceCategory;
 
