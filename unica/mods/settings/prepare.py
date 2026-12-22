@@ -83,6 +83,7 @@ def prepare(module, decoded):
         logo_layout.write_text(src, encoding="utf-8")
 
     # 6. Update strings
+    is_default_values = lambda p: p.parent.name == "values"
     for strings_path in decoded.glob("res/values*/strings.xml"):
         try:
             strings = ET.parse(strings_path).getroot()
@@ -100,8 +101,11 @@ def prepare(module, decoded):
                 item = next((entry for entry in strings if entry.get("name") == name), None)
                 if item is None:
                     item = ET.SubElement(strings, "string", {"name": name})
-                item.text = value
-                modified = True
+                    item.text = value
+                    modified = True
+                elif is_default_values(strings_path) or name == "onerom_delta_summary":
+                    item.text = value
+                    modified = True
             if modified:
                 write_xml(strings, strings_path)
         except Exception:
@@ -125,17 +129,17 @@ def prepare(module, decoded):
                         item.set(SETTINGS + "controller", "io.mesalabs.unica.settings.DoubleTapAboutPreferenceController")
                         changed = True
                     elif key == "top_level_remote_support":
-                        item.set(ANDROID + "title", "OneROM Guide")
-                        item.set(ANDROID + "summary", "Learn about OneROM features and tips")
+                        item.set(ANDROID + "title", "@string/onerom_guide_home_title")
+                        item.set(ANDROID + "summary", "@string/onerom_guide_home_summary")
                         item.set(ANDROID + "fragment", "io.mesalabs.unica.settings.OneRomGuideFragment")
                         item.set(ANDROID + "icon", "@drawable/sec_ic_settings_help")
                         changed = True
                 if not any(item.get(ANDROID + "key") == "top_level_remote_support" for item in homepage):
                     guide = ET.Element("com.android.settings.widget.HomepagePreference", {
                         ANDROID + "icon": "@drawable/sec_ic_settings_help",
-                        ANDROID + "title": "OneROM Guide",
+                        ANDROID + "title": "@string/onerom_guide_home_title",
                         ANDROID + "key": "top_level_remote_support",
-                        ANDROID + "summary": "Learn about OneROM features and tips",
+                        ANDROID + "summary": "@string/onerom_guide_home_summary",
                         ANDROID + "order": "360000",
                         ANDROID + "fragment": "io.mesalabs.unica.settings.OneRomGuideFragment",
                     })

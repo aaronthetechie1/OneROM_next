@@ -73,11 +73,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Galaxy S10+ Hardware Support"
+    const-string v3, "onerom_changelog_9010_s10p_title"
+
+    const-string v4, "Galaxy S10+ Hardware Support"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Added full Galaxy S10+ (beyond2lte) support with dual front camera pill cutout & animations. Merged with Rodrigo Brown (@rodrigonbrown-rgb)."
+    const-string v3, "onerom_changelog_9010_s10p_summary"
+
+    const-string v4, "Added full Galaxy S10+ (beyond2lte) support with dual front camera pill cutout & animations. Merged with Rodrigo Brown (@rodrigonbrown-rgb)."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -90,11 +102,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Exynos 9820 Platform Optimizations"
+    const-string v3, "onerom_changelog_9010_exynos_title"
+
+    const-string v4, "Exynos 9820 Platform Optimizations"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Disabled sead crash loop (eliminates overheating and CPU thrash), fixed SurfaceFlinger GPIS blur stutter, enabled HWC VDS screen recording, and tuned LMKD anti-thrash."
+    const-string v3, "onerom_changelog_9010_exynos_summary"
+
+    const-string v4, "Disabled sead crash loop (eliminates overheating and CPU thrash), fixed SurfaceFlinger GPIS blur stutter, enabled HWC VDS screen recording, and tuned LMKD anti-thrash."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -107,11 +131,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Web Browser & Sandboxed Processes"
+    const-string v3, "onerom_changelog_9010_browser_title"
+
+    const-string v4, "Web Browser & Sandboxed Processes"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Resolved Chromium, Chrome, and system WebView crashes by implementing SandboxedProcessService fallback in Android framework."
+    const-string v3, "onerom_changelog_9010_browser_summary"
+
+    const-string v4, "Resolved Chromium, Chrome, and system WebView crashes by implementing SandboxedProcessService fallback in Android framework."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -124,11 +160,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Dual Kernel Lineup"
+    const-string v3, "onerom_changelog_9010_kernel_title"
+
+    const-string v4, "Dual Kernel Lineup"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Released OneKernel 9.0 (Stock 2.73 GHz, 702 MHz GPU) and OneKernel+ 9.0 (3.02 GHz OC, 806 MHz GPU) with KernelSU-Next v3.2.0 integration."
+    const-string v3, "onerom_changelog_9010_kernel_summary"
+
+    const-string v4, "Released OneKernel 9.0 (Stock 2.73 GHz, 702 MHz GPU) and OneKernel+ 9.0 (3.02 GHz OC, 806 MHz GPU) with KernelSU-Next v3.2.0 integration."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -141,11 +189,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Lockscreen & Camera Fixes"
+    const-string v3, "onerom_changelog_9010_lockscreen_title"
+
+    const-string v4, "Lockscreen & Camera Fixes"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Calibrated in-display fingerprint sensor position on PIN bouncer (no overlap with 0 key), fixed front camera timeout crash, and tuned touch polling to 240Hz."
+    const-string v3, "onerom_changelog_9010_lockscreen_summary"
+
+    const-string v4, "Calibrated in-display fingerprint sensor position on PIN bouncer (no overlap with 0 key), fixed front camera timeout crash, and tuned touch polling to 240Hz."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -168,11 +228,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Initial Release"
+    const-string v3, "onerom_changelog_v90_0_title"
+
+    const-string v4, "Initial Release"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Initial One UI 9 Android 17 port for Galaxy S10 (beyond1lte)."
+    const-string v3, "onerom_changelog_v90_0_summary"
+
+    const-string v4, "Initial One UI 9 Android 17 port for Galaxy S10 (beyond1lte)."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 

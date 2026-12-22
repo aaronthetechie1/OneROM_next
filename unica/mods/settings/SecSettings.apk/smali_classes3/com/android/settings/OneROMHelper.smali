@@ -1663,12 +1663,24 @@
     invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreferenceScreen;->setKey(Ljava/lang/String;)V
 
     .line 388
+    const-string v4, "onerom_dev_options_title"
+
     const-string v5, "Developer options"
+
+    invoke-static {v4, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
 
     invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreferenceScreen;->setTitle(Ljava/lang/CharSequence;)V
 
     .line 389
+    const-string v4, "onerom_dev_options_summary"
+
     const-string v5, "Show developer options menu in Settings"
+
+    invoke-static {v4, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
 
     invoke-virtual {v3, v5}, Landroidx/preference/SecSwitchPreferenceScreen;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -2726,7 +2738,14 @@
     new-instance v10, Landroid/app/AlertDialog$Builder;
     invoke-direct {v10, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    const-string v0, "Choose app"
+    const-string v0, "onerom_choose_app"
+
+    const-string v1, "Choose app"
+
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     invoke-virtual {v10, v0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     new-instance v4, Lcom/android/settings/OneROMHelper$BixbyAppClickListener;
@@ -2737,7 +2756,14 @@
 
     invoke-virtual {v10, v8, v4}, Landroid/app/AlertDialog$Builder;->setItems([Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
-    const-string v0, "Cancel"
+    const-string v0, "onerom_cancel"
+
+    const-string v1, "Cancel"
+
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
     const/4 v1, 0x0
     invoke-virtual {v10, v0, v1}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
@@ -2760,21 +2786,39 @@
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 654
-    const-string p0, "OneROM Delta 9.0 Changelog"
+    const-string p0, "onerom_changelog_dialog_title"
+
+    const-string v1, "OneROM Delta 9.0 Changelog"
+
+    invoke-static {p0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     invoke-virtual {v0, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
     .line 655
-    const-string v0, "OneROM Delta 9.0.1.1 (Android 17)\nBuild: S721BXXSFEZJ1 \u2022 Exynos 9820\nKernel: OneKernel+ (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Delta 9.0.1.1:\n\u2022 Switched to 9.5-style native OneROM Settings\n\u2022 Backported KernelSU init.ksu.rc & Manager v3.4.2\n\u2022 Added Smart Build cache & SurfaceFlinger pacing\n\u2022 Fixed Mobile Hotspot dnsmasq on Linux 4.14\n\u2022 Ported S10 Face Unlock & MotionPhoto fixes"
+    const-string v0, "onerom_changelog_dialog_msg"
+
+    const-string v1, "OneROM Delta 9.0.1.1 (Android 17)\nBuild: S721BXXSFEZJ1 \u2022 Exynos 9820\nKernel: OneKernel+ (Linux 4.14.356)\nKernelSU: 3.4.2 (uapi 5)\n\nChanges in Delta 9.0.1.1:\n\u2022 Switched to 9.5-style native OneROM Settings\n\u2022 Backported KernelSU init.ksu.rc & Manager v3.4.2\n\u2022 Added Smart Build cache & SurfaceFlinger pacing\n\u2022 Fixed Mobile Hotspot dnsmasq on Linux 4.14\n\u2022 Ported S10 Face Unlock & MotionPhoto fixes"
+
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     invoke-virtual {p0, v0}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
     .line 674
-    const-string v0, "Close"
+    const-string v0, "onerom_beta_close"
+
+    const-string v1, "Close"
+
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -2849,14 +2893,26 @@
     invoke-direct {p1, p3, v0}, Lcom/android/settings/OneROMHelper$30;-><init>(Lcom/android/settings/OneROMHelper$DialogCallback;Landroid/widget/EditText;)V
 
     .line 731
-    const-string p2, "Save"
+    const-string p2, "onerom_save"
+
+    const-string v0, "Save"
+
+    invoke-static {p2, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
 
     invoke-virtual {p0, p2, p1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
     .line 739
-    const-string p1, "Cancel"
+    const-string p1, "onerom_cancel"
+
+    const-string v0, "Cancel"
+
+    invoke-static {p1, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     const/4 p2, 0x0
 

@@ -101,7 +101,10 @@
     return-object v0
 
     :date_unknown
-    const-string v0, "Unknown"
+    const-string v0, "onerom_unknown"
+    const-string v1, "Unknown"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     return-object v0
 
     :ksu_version
@@ -171,7 +174,10 @@
     .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
-    const-string v0, "Not installed"
+    const-string v0, "onerom_not_installed"
+    const-string v1, "Not installed"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     return-object v0
 .end method
 

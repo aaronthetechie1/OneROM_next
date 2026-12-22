@@ -63,7 +63,13 @@
 
     invoke-direct {v0, p2}, Landroidx/preference/PreferenceCategory;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "OneROM 9.0 Information"
+    const-string v1, "onerom_guide_info_cat"
+
+    const-string v3, "OneROM 9.0 Information"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -77,11 +83,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Release Overview"
+    const-string v3, "onerom_guide_overview_title"
+
+    const-string v4, "Release Overview"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Welcome to OneROM 9.0 for Samsung Galaxy S10 (beyond1lte). High-performance custom ROM powered by One UI 9.0 (Android 17)."
+    const-string v3, "onerom_guide_overview_summary"
+
+    const-string v4, "Welcome to OneROM 9.0 for Samsung Galaxy S10 (beyond1lte). High-performance custom ROM powered by One UI 9.0 (Android 17)."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -91,11 +109,23 @@
 
     invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "Telegram Support (@DaManMikey)"
+    const-string v3, "onerom_guide_telegram_title"
+
+    const-string v4, "Telegram Support (@DaManMikey)"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Tap to open Telegram and contact @DaManMikey directly for support and bug reports."
+    const-string v3, "onerom_guide_telegram_summary"
+
+    const-string v4, "Tap to open Telegram and contact @DaManMikey directly for support and bug reports."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -119,7 +149,13 @@
 
     invoke-direct {v0, p2}, Landroidx/preference/PreferenceCategory;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "Navigation & Gestures"
+    const-string v1, "onerom_guide_nav_cat"
+
+    const-string v3, "Navigation & Gestures"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -133,11 +169,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Quick Shortcuts"
+    const-string v3, "onerom_guide_shortcuts_title"
+
+    const-string v4, "Quick Shortcuts"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Tap About phone once for device details, double-tap for Software information, or hold it down to launch Developer options."
+    const-string v3, "onerom_guide_shortcuts_summary"
+
+    const-string v4, "Tap About phone once for device details, double-tap for Software information, or hold it down to launch Developer options."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -149,11 +197,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Extra options"
+    const-string v3, "onerom_guide_extra_title"
+
+    const-string v4, "Extra options"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Personalize your device with OneROM Settings: adjust launcher animations, customize status banners, and remap the Bixby button."
+    const-string v3, "onerom_guide_extra_summary"
+
+    const-string v4, "Personalize your device with OneROM Settings: adjust launcher animations, customize status banners, and remap the Bixby button."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -163,7 +223,13 @@
 
     invoke-direct {v0, p2}, Landroidx/preference/PreferenceCategory;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "OneROM 9.0 Features"
+    const-string v1, "onerom_guide_features_cat"
+
+    const-string v3, "OneROM 9.0 Features"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -175,11 +241,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Ultrasonic Fingerprint (FOD)"
+    const-string v3, "onerom_guide_fod_title"
+
+    const-string v4, "Ultrasonic Fingerprint (FOD)"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Calibrated for Galaxy S10 Qualcomm ultrasonic hardware. Keep your finger pressed firmly against the scanner for instant unlock."
+    const-string v3, "onerom_guide_fod_summary"
+
+    const-string v4, "Calibrated for Galaxy S10 Qualcomm ultrasonic hardware. Keep your finger pressed firmly against the scanner for instant unlock."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -191,11 +269,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Samsung Native AppLock"
+    const-string v3, "onerom_guide_applock_title"
+
+    const-string v4, "Samsung Native AppLock"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Lock any installed application securely with your fingerprint or PIN from Settings > Advanced Features > AppLock."
+    const-string v3, "onerom_guide_applock_summary"
+
+    const-string v4, "Lock any installed application securely with your fingerprint or PIN from Settings > Advanced Features > AppLock."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -207,11 +297,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Battery Health (BSOH)"
+    const-string v3, "onerom_guide_bsoh_title"
+
+    const-string v4, "Battery Health (BSOH)"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Inspect battery health state and charging protection limits under Settings > Battery > Battery Information."
+    const-string v3, "onerom_guide_bsoh_summary"
+
+    const-string v4, "Inspect battery health state and charging protection limits under Settings > Battery > Battery Information."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -223,11 +325,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "KernelSU-Next Root"
+    const-string v3, "onerom_guide_ksu_title"
+
+    const-string v4, "KernelSU-Next Root"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Integrated kernel-level root via OneKernel with KernelSU Next and userspace ksud daemon."
+    const-string v3, "onerom_guide_ksu_summary"
+
+    const-string v4, "Integrated kernel-level root via OneKernel with KernelSU Next and userspace ksud daemon."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -239,11 +353,23 @@
 
     invoke-virtual {v1, v2}, Landroidx/preference/Preference;->setSelectable(Z)V
 
-    const-string v3, "Hardware & Privacy"
+    const-string v3, "onerom_guide_hw_privacy_title"
+
+    const-string v4, "Hardware & Privacy"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
-    const-string v3, "Full Exynos 9820 Hardware Composer integration and privacy toggles to mask IMEI and Serial Number in Extra Settings."
+    const-string v3, "onerom_guide_hw_privacy_summary"
+
+    const-string v4, "Full Exynos 9820 Hardware Composer integration and privacy toggles to mask IMEI and Serial Number in Extra Settings."
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setSummary(Ljava/lang/CharSequence;)V
 
@@ -253,7 +379,13 @@
 
     invoke-direct {v0, p2}, Landroidx/preference/PreferenceCategory;-><init>(Landroid/content/Context;)V
 
-    const-string v1, "Looking for something else?"
+    const-string v1, "onerom_guide_looking_for_cat"
+
+    const-string v3, "Looking for something else?"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -263,7 +395,13 @@
 
     invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "Software information"
+    const-string v3, "onerom_software_info_link"
+
+    const-string v4, "Software information"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -277,7 +415,13 @@
 
     invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "OneROM Settings"
+    const-string v3, "unica_settings_title"
+
+    const-string v4, "OneROM Settings"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 
@@ -291,7 +435,13 @@
 
     invoke-direct {v1, p2}, Landroidx/preference/Preference;-><init>(Landroid/content/Context;)V
 
-    const-string v3, "OneROM changelog"
+    const-string v3, "onerom_changelog_title"
+
+    const-string v4, "OneROM changelog"
+
+    invoke-static {v3, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v1, v3}, Landroidx/preference/Preference;->setTitle(Ljava/lang/CharSequence;)V
 

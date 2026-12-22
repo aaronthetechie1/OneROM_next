@@ -116,14 +116,20 @@
     const-string v2, "OneROM 9.0 settings"
     invoke-virtual {v0, v1, v2}, Ljava/util/Properties;->store(Ljava/io/OutputStream;Ljava/lang/String;)V
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
-    const-string v0, "Settings backed up to Internal storage/OneROM"
+    const-string v0, "onerom_backup_toast_success"
+    const-string v1, "Settings backed up to Internal storage/OneROM"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/BackupRestorePreferenceController;->showToast(Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :failed
     return-void
     :failed
     move-exception v0
-    const-string v0, "Could not back up OneROM settings"
+    const-string v0, "onerom_backup_toast_error"
+    const-string v1, "Could not back up OneROM settings"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/BackupRestorePreferenceController;->showToast(Ljava/lang/String;)V
     return-void
 .end method
@@ -136,7 +142,10 @@
     invoke-virtual {v0}, Ljava/io/File;->isFile()Z
     move-result v1
     if-nez v1, :load
-    const-string v0, "No OneROM settings backup found"
+    const-string v0, "onerom_restore_toast_not_found"
+    const-string v1, "No OneROM settings backup found"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/BackupRestorePreferenceController;->showToast(Ljava/lang/String;)V
     return-void
     :load
@@ -208,14 +217,20 @@
     if-eqz v4, :done
     invoke-static {v3, v4}, Landroid/os/SemSystemProperties;->set(Ljava/lang/String;Ljava/lang/String;)V
     :done
-    const-string v0, "OneROM settings restored"
+    const-string v0, "onerom_restore_toast_success"
+    const-string v1, "OneROM settings restored"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/BackupRestorePreferenceController;->showToast(Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :failed
     return-void
     :failed
     move-exception v0
-    const-string v0, "Could not restore OneROM settings"
+    const-string v0, "onerom_restore_toast_error"
+    const-string v1, "Could not restore OneROM settings"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-direct {p0, v0}, Lio/mesalabs/unica/settings/BackupRestorePreferenceController;->showToast(Ljava/lang/String;)V
     return-void
 .end method

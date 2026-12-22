@@ -46,7 +46,13 @@
     .line 564
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$24;->val$context:Landroid/content/Context;
 
-    const-string v0, "Keybox cleared"
+    const-string v0, "onerom_keybox_cleared"
+
+    const-string v1, "Keybox cleared"
+
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     const/4 v1, 0x0
 

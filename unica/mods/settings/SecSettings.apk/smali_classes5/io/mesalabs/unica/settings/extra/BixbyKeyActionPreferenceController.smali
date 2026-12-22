@@ -148,43 +148,81 @@
 
     new-array v2, v1, [Ljava/lang/CharSequence;
 
+    const-string v1, "onerom_bixby_action_voice"
+
     const-string v3, "Voice assistant"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     const/4 v4, 0x0
 
     aput-object v3, v2, v4
 
+    const-string v1, "onerom_bixby_action_camera"
+
     const-string v3, "Camera"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     const/4 v5, 0x1
 
     aput-object v3, v2, v5
 
+    const-string v1, "onerom_bixby_action_flashlight"
+
     const-string v3, "Flashlight"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     const/4 v6, 0x2
 
     aput-object v3, v2, v6
 
+    const-string v1, "onerom_bixby_action_none"
+
     const-string v3, "No action"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     const/4 v7, 0x3
 
     aput-object v3, v2, v7
 
+    const-string v1, "onerom_bixby_action_screenshot"
+
     const-string v3, "Screenshot"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     const/4 v8, 0x4
 
     aput-object v3, v2, v8
 
+    const-string v1, "onerom_bixby_action_play_pause"
+
     const-string v3, "Play/Pause"
+
+    invoke-static {v1, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     const/4 v9, 0x5
 
     aput-object v3, v2, v9
 
     invoke-virtual {v0, v2}, Landroidx/preference/DropDownPreference;->setEntries([Ljava/lang/CharSequence;)V
+
+    const/4 v1, 0x6
 
     new-array v2, v1, [Ljava/lang/CharSequence;
 

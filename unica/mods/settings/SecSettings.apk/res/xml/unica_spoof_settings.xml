@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen android:title="@string/unica_spoof_settings_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_spoof_settings"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
-    <PreferenceCategory android:title="Status information">
-        <SecSwitchPreference android:title="Show Developer options" android:key="onerom_show_developer_options" settings:controller="io.mesalabs.unica.settings.GenericTogglePreferenceController" />
-        <SecSwitchPreference android:title="Show phone number" android:key="onerom_show_phone_number" settings:controller="io.mesalabs.unica.settings.GenericTogglePreferenceController" />
+    <PreferenceCategory android:title="@string/onerom_status_info_category_title">
+        <SecSwitchPreference android:title="@string/onerom_show_developer_options_title" android:key="onerom_show_developer_options" settings:controller="io.mesalabs.unica.settings.GenericTogglePreferenceController" />
+        <SecSwitchPreference android:title="@string/onerom_show_phone_number_title" android:key="onerom_show_phone_number" settings:controller="io.mesalabs.unica.settings.GenericTogglePreferenceController" />
         <SecSwitchPreference android:title="@string/onerom_show_imei_title" android:key="onerom_show_imei" settings:controller="io.mesalabs.unica.settings.GenericTogglePreferenceController" />
         <SecSwitchPreference android:title="@string/onerom_show_serial_title" android:key="onerom_show_serial" settings:controller="io.mesalabs.unica.settings.GenericTogglePreferenceController" />
     </PreferenceCategory>

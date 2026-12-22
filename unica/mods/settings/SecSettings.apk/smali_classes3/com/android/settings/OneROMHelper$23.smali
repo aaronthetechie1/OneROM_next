@@ -46,7 +46,13 @@
     .line 557
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$23;->val$context:Landroid/content/Context;
 
-    const-string v0, "Place keybox2.xml in /data/adb/keybox.xml"
+    const-string v0, "onerom_keybox_place_xml"
+
+    const-string v1, "Place keybox2.xml in /data/adb/keybox.xml"
+
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     const/4 v1, 0x1
 

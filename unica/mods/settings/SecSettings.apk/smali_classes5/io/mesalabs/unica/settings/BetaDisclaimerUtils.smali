@@ -131,7 +131,7 @@
 .end method
 
 .method public static showDisclaimerIfNeeded(Landroid/content/Context;)V
-    .registers 7
+    .registers 8
 
     .line 37
     if-nez p0, :cond_3
@@ -147,7 +147,13 @@
     :try_end_7
     .catchall {:try_start_3 .. :try_end_7} :catchall_84
 
-    const-string v1, "Contact @DaManMikey"
+    const-string v1, "onerom_beta_contact"
+
+    const-string v2, "Contact @DaManMikey"
+
+    invoke-static {v1, v2}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     const/4 v2, 0x0
 
@@ -169,7 +175,13 @@
     invoke-direct {v3, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 42
-    const-string v4, "Unauthorized Beta Device"
+    const-string v4, "onerom_beta_unauthorized_title"
+
+    const-string v5, "Unauthorized Beta Device"
+
+    invoke-static {v4, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
 
     invoke-virtual {v3, v4}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -178,7 +190,13 @@
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "This test preview of OneROM 9.0 is restricted to authorized testers.\n\nDevice ID: "
+    const-string v5, "onerom_beta_unauthorized_msg_prefix"
+
+    const-string v6, "This test preview of OneROM 9.0 is restricted to authorized testers.\n\nDevice ID: "
+
+    invoke-static {v5, v6}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
 
     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -188,7 +206,13 @@
 
     move-result-object v0
 
-    const-string v4, "\n\nPlease contact @DaManMikey on Telegram to request access for your device."
+    const-string v4, "onerom_beta_unauthorized_msg_suffix"
+
+    const-string v6, "\n\nPlease contact @DaManMikey on Telegram to request access for your device."
+
+    invoke-static {v4, v6}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -211,7 +235,13 @@
     invoke-virtual {v3, v1, v0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     .line 59
-    const-string p0, "Close"
+    const-string p0, "onerom_beta_close"
+
+    const-string v6, "Close"
+
+    invoke-static {p0, v6}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     const/4 v0, 0x0
 
@@ -248,12 +278,24 @@
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 70
-    const-string v3, "OneROM Beta Software"
+    const-string v3, "onerom_beta_software_title"
+
+    const-string v6, "OneROM Beta Software"
+
+    invoke-static {v3, v6}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v0, v3}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     .line 71
-    const-string v3, "You are using beta software (OneROM 9.0 Dev Beta).\n\nThis ROM is currently in active development and not yet stable enough for public release. You may experience bugs, crashes, or unexpected behavior.\n\nFor support, questions, or bug reports, please contact @DaManMikey on Telegram."
+    const-string v3, "onerom_beta_software_msg"
+
+    const-string v6, "You are using beta software (OneROM 9.0 Dev Beta).\n\nThis ROM is currently in active development and not yet stable enough for public release. You may experience bugs, crashes, or unexpected behavior.\n\nFor support, questions, or bug reports, please contact @DaManMikey on Telegram."
+
+    invoke-static {v3, v6}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
 
     invoke-virtual {v0, v3}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -268,7 +310,13 @@
     invoke-virtual {v0, v1, v2}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     .line 88
-    const-string v1, "I Understand"
+    const-string v1, "onerom_beta_understand"
+
+    const-string v6, "I Understand"
+
+    invoke-static {v1, v6}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     new-instance v2, Lio/mesalabs/unica/settings/BetaDisclaimerUtils$3;
 

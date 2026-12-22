@@ -73,7 +73,13 @@
     .line 416
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$16;->val$context:Landroid/content/Context;
 
-    const-string v0, "Multi-User settings not available"
+    const-string v0, "onerom_multi_user_unavailable"
+
+    const-string v1, "Multi-User settings not available"
+
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     const/4 v1, 0x0
 
