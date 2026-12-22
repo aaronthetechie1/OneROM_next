@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public onPreferenceClick(Landroidx/preference/Preference;)Z
-    .registers 6
+    .registers 7
 
     .line 496
     iget-object v0, p0, Lcom/android/settings/OneROMHelper$21;->val$context:Landroid/content/Context;
@@ -64,7 +64,13 @@
 
     invoke-direct {v2, p0, v3, p1}, Lcom/android/settings/OneROMHelper$21$1;-><init>(Lcom/android/settings/OneROMHelper$21;Landroid/content/Context;Landroidx/preference/Preference;)V
 
+    const-string v4, "onerom_custom_banner_dialog"
+
     const-string p1, "Custom Banner Text"
+
+    invoke-static {v4, p1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     invoke-static {v0, p1, v1, v2}, Lcom/android/settings/OneROMHelper;->-$$Nest$smshowTextEditDialog(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/android/settings/OneROMHelper$DialogCallback;)V
 

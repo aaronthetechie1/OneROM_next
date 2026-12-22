@@ -62,7 +62,7 @@
 .end method
 
 .method public static addBuildWarnings(Landroidx/preference/PreferenceScreen;Landroid/content/Context;)V
-    .registers 9
+    .registers 10
 
     const-string v0, "ro.onerom.official"
 
@@ -97,9 +97,15 @@
     :cond_unofficial
     const-string v2, "onerom_warn_unofficial"
 
+    const-string v8, "onerom_warn_unofficial_title"
     const-string v3, "Unofficial build"
+    invoke-static {v8, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
+    const-string v8, "onerom_warn_unofficial_summary"
     const-string v4, "This ROM was not built with official OneROM keys. Given support is limited."
+    invoke-static {v8, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x0
 
@@ -145,9 +151,15 @@
     :cond_debug
     const-string v2, "onerom_warn_debug"
 
+    const-string v8, "onerom_warn_debug_title"
     const-string v3, "Debug build"
+    invoke-static {v8, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
+    const-string v8, "onerom_warn_debug_summary"
     const-string v4, "This is a debug build for development purposes only and may contain bugs."
+    invoke-static {v8, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x0
 
@@ -180,9 +192,15 @@
 
     const-string v2, "onerom_warn_beta"
 
+    const-string v8, "onerom_warn_beta_title"
     const-string v3, "Beta build"
+    invoke-static {v8, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
+    const-string v8, "onerom_warn_beta_summary"
     const-string v4, "This is a beta build and may contain bugs."
+    invoke-static {v8, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x0
 
@@ -295,7 +313,7 @@
 .end method
 
 .method public static buildExtraScreen(Landroidx/preference/PreferenceFragmentCompat;)V
-    .registers 7
+    .registers 8
 
     .line 574
     if-nez p0, :cond_3
@@ -347,72 +365,114 @@
     invoke-virtual {p0}, Landroidx/preference/PreferenceScreen;->removeAll()V
 
     .line 585
+    const-string v6, "onerom_security_privacy_category_title"
     const-string v0, "Security and privacy"
+    invoke-static {v6, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
     move-result-object v0
 
     .line 586
+    const-string v6, "onerom_secure_ss_summary"
     const-string v4, "Allow screenshots in banking, DRM, and protected apps"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x1
 
     const-string v2, "unica_secure_ss"
 
+    const-string v6, "unica_secure_ss_title"
     const-string v3, "Allow secure screenshots"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 587
+    const-string v6, "onerom_ss_detection_summary"
     const-string v4, "Prevent applications from detecting captured screenshots"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "unica_ss_detection"
 
+    const-string v6, "onerom_ss_detection_short_title"
     const-string v3, "Screenshot detection bypass"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 589
+    const-string v6, "onerom_app_modifications_category_title"
     const-string v0, "App modifications"
+    invoke-static {v6, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
     move-result-object v0
 
     .line 590
+    const-string v6, "onerom_allow_downgrade_summary"
     const-string v4, "Allow installing older package versions over newer ones"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "unica_allow_downgrade"
 
+    const-string v6, "unica_allow_downgrade_title"
     const-string v3, "Allow app downgrade"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 591
+    const-string v6, "onerom_allow_sdkbypass_summary"
     const-string v4, "Allow installing apps targeting legacy Android SDK versions"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "unica_allow_sdkbypass"
 
+    const-string v6, "onerom_allow_sdkbypass_short_title"
     const-string v3, "App target SDK bypass"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 592
+    const-string v6, "onerom_asks_summary"
     const-string v4, "Bypass Samsung App Security verification checks"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "unica_asks"
 
+    const-string v6, "onerom_asks_short_title"
     const-string v3, "Bypass Samsung ASKS"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 593
+    const-string v6, "onerom_gphotos_summary"
     const-string v4, "Spoof Pixel XL for unlimited full-resolution backup"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "unica_gphotos"
 
+    const-string v6, "onerom_gphotos_short_title"
     const-string v3, "Google Photos Unlimited"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
@@ -421,12 +481,18 @@
 
     const-string v2, "unica_games_spoof"
 
+    const-string v6, "unica_games_spoof_title"
     const-string v3, "Unlock high FPS in games"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 596
+    const-string v6, "onerom_bixby_actions_category_title"
     const-string v0, "Bixby key actions"
+    invoke-static {v6, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -437,31 +503,46 @@
 
     new-array v2, v2, [Ljava/lang/String;
 
+    const-string v6, "onerom_bixby_action_voice"
     const-string v3, "Voice assistant"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x0
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_camera"
     const-string v3, "Camera"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x1
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_flashlight"
     const-string v3, "Flashlight"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x2
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_screenshot"
     const-string v3, "Screenshot"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x3
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_power"
     const-string v3, "Power menu"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x4
 
@@ -479,19 +560,28 @@
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_routines"
     const-string v3, "Modes and Routines"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x7
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_custom_app"
     const-string v3, "Custom app"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/16 v4, 0x8
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_do_nothing"
     const-string v3, "Do nothing"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/16 v4, 0x9
 
@@ -501,19 +591,28 @@
 
     new-array v3, v3, [Ljava/lang/String;
 
+    const-string v6, "onerom_bixby_trigger_always"
     const-string v4, "Always (screen on & off)"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x0
 
     aput-object v4, v3, v5
 
+    const-string v6, "onerom_bixby_trigger_screen_on"
     const-string v4, "Screen on only"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x1
 
     aput-object v4, v3, v5
 
+    const-string v6, "onerom_bixby_trigger_unlocked"
     const-string v4, "Unlocked only"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x2
 
@@ -521,28 +620,40 @@
 
     const-string v4, "onerom_bixby_trigger_mode"
 
+    const-string v6, "onerom_bixby_trigger_mode_title"
     const-string v5, "Trigger mode"
+    invoke-static {v6, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
 
     invoke-static {v0, v1, v4, v5, v3}, Lcom/android/settings/OneROMHelper;->setupBixbyPref(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
 
     .line 598
     const-string v3, "onerom_bixby_single_action"
 
+    const-string v6, "onerom_bixby_single_action_title"
     const-string v4, "Single press"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     invoke-static {v0, v1, v3, v4, v2}, Lcom/android/settings/OneROMHelper;->setupBixbyPref(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
 
     .line 599
     const-string v3, "onerom_bixby_double_action"
 
+    const-string v6, "onerom_bixby_double_action_title"
     const-string v4, "Double press"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     invoke-static {v0, v1, v3, v4, v2}, Lcom/android/settings/OneROMHelper;->setupBixbyPref(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
 
     .line 600
     const-string v3, "onerom_bixby_hold_action"
 
+    const-string v6, "onerom_bixby_hold_action_title"
     const-string v4, "Long press"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     invoke-static {v0, v1, v3, v4, v2}, Lcom/android/settings/OneROMHelper;->setupBixbyPref(Landroidx/preference/PreferenceCategory;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;)V
 
@@ -551,7 +662,7 @@
 .end method
 
 .method public static buildSoftwareInfoScreen(Landroidx/preference/PreferenceFragmentCompat;)V
-    .registers 12
+    .registers 13
 
     .line 230
     if-nez p0, :cond_3
@@ -684,7 +795,10 @@
     invoke-virtual {p0, v3}, Landroidx/preference/PreferenceScreen;->addPreference(Landroidx/preference/Preference;)Z
 
     .line 268
+    const-string v11, "onerom_about_galaxy_title"
     const-string v0, "About Your Galaxy"
+    invoke-static {v11, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -773,12 +887,18 @@
 
     const-string v2, "onerom_ksu_version"
 
+    const-string v11, "onerom_ksu_version_short_title"
     const-string v3, "KernelSU version"
+    invoke-static {v11, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 284
+    const-string v11, "onerom_rom_information_title"
     const-string v0, "ROM Information"
+    invoke-static {v11, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -791,9 +911,15 @@
 
     const-string v3, "onerom_rom_settings"
 
+    const-string v11, "onerom_rom_settings_short_title"
     const-string v4, "OneROM settings"
+    invoke-static {v11, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
+    const-string v11, "onerom_rom_settings_short_summary"
     const-string v5, "Customise ROM features"
+    invoke-static {v11, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
 
     move-object v10, v2
 
@@ -851,7 +977,10 @@
 
     const-string v3, "onerom_developer"
 
+    const-string v11, "onerom_developer_title"
     const-string v4, "Developer"
+    invoke-static {v11, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v5, "@DaDevMikey"
 
@@ -876,7 +1005,10 @@
 
     const-string v3, "onerom_build_date"
 
+    const-string v11, "onerom_build_date_title"
     const-string v4, "Build date"
+    invoke-static {v11, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     invoke-static {}, Lcom/android/settings/OneROMExtras;->getBuildDate()Ljava/lang/String;
 
@@ -909,7 +1041,10 @@
 
     const-string v3, "onerom_version_status"
 
+    const-string v11, "onerom_version_status_title"
     const-string v4, "Version Status"
+    invoke-static {v11, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     move-object v10, v2
 
@@ -922,7 +1057,10 @@
     .line 314
     move-object v1, v2
 
+    const-string v11, "onerom_system_status_title"
     const-string v0, "System Status"
+    invoke-static {v11, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -944,7 +1082,10 @@
     move-result-object v4
 
     .line 316
+    const-string v11, "onerom_device_codename_title"
     const-string v3, "Device Codename"
+    invoke-static {v11, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v5, 0x0
 
@@ -962,7 +1103,10 @@
     move-result-object v4
 
     .line 318
+    const-string v11, "onerom_bootloader_title"
     const-string v3, "Bootloader"
+    invoke-static {v11, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const-string v2, "onerom_bootloader"
 
@@ -973,7 +1117,10 @@
 
     const-string v2, "onerom_ksu_mode"
 
+    const-string v11, "onerom_ksu_mode_short_title"
     const-string v3, "KernelSU mode"
+    invoke-static {v11, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -987,14 +1134,20 @@
     move-result-object v4
 
     .line 321
+    const-string v11, "onerom_build_fingerprint_title"
     const-string v3, "Build fingerprint"
+    invoke-static {v11, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const-string v2, "onerom_build_fingerprint"
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 324
+    const-string v11, "onerom_software_details_title"
     const-string v0, "Software Details"
+    invoke-static {v11, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -1096,7 +1249,7 @@
 .end method
 
 .method public static buildSpoofScreen(Landroidx/preference/PreferenceFragmentCompat;)V
-    .registers 7
+    .registers 8
 
     .line 535
     if-nez p0, :cond_3
@@ -1148,65 +1301,101 @@
     invoke-virtual {p0}, Landroidx/preference/PreferenceScreen;->removeAll()V
 
     .line 546
+    const-string v6, "onerom_status_info_category_title"
     const-string v0, "Status information"
+    invoke-static {v6, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
     move-result-object v0
 
     .line 547
+    const-string v6, "onerom_show_dev_summary"
     const-string v4, "Display Developer options in Settings menu"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x1
 
     const-string v2, "onerom_show_developer_options"
 
+    const-string v6, "onerom_show_developer_options_title"
     const-string v3, "Show Developer options"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 548
+    const-string v6, "onerom_show_phone_summary"
     const-string v4, "Display phone number in About phone"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "onerom_show_phone_number"
 
+    const-string v6, "onerom_show_phone_number_title"
     const-string v3, "Show phone number"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 549
+    const-string v6, "onerom_show_imei_summary"
     const-string v4, "Show real IMEI or mask with ********"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x0
 
     const-string v2, "onerom_show_imei"
 
+    const-string v6, "onerom_show_imei_title"
     const-string v3, "Show IMEI"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 550
+    const-string v6, "onerom_show_serial_summary"
     const-string v4, "Show real serial or mask with ********"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "onerom_show_serial"
 
+    const-string v6, "onerom_show_serial_title"
     const-string v3, "Show serial number"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 552
+    const-string v6, "onerom_security_integrity_cat"
     const-string v0, "Security & Integrity"
+    invoke-static {v6, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
     move-result-object v0
 
     .line 553
+    const-string v6, "onerom_keybox_short_summary"
     const-string v4, "Spoof hardware attestation keybox"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "unica_keybox"
 
+    const-string v6, "onerom_keybox_short_title"
     const-string v3, "Keybox attestation spoofing"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
@@ -1217,9 +1406,15 @@
 
     const-string v2, "unica_keybox_load"
 
+    const-string v6, "onerom_keybox_load_short_title"
     const-string v3, "Load keybox file"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
+    const-string v6, "onerom_keybox_load_short_summary"
     const-string v4, "Import custom keybox XML from storage"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
@@ -1230,31 +1425,49 @@
 
     const-string v2, "unica_keybox_clear"
 
+    const-string v6, "onerom_keybox_clear_short_title"
     const-string v3, "Clear keybox"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
+    const-string v6, "onerom_keybox_clear_short_summary"
     const-string v4, "Remove stored custom keybox"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 568
+    const-string v6, "onerom_pif_short_summary"
     const-string v4, "Spoof target props for MEETS_DEVICE_INTEGRITY"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x1
 
     const-string v2, "unica_pif"
 
+    const-string v6, "onerom_pif_short_title"
     const-string v3, "Play Integrity fix (PIF)"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 569
+    const-string v6, "onerom_hide_dev_short_summary"
     const-string v4, "Hide developer options and USB debugging from apps"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x0
 
     const-string v2, "unica_hide_dev"
 
+    const-string v6, "unica_hide_dev_title"
     const-string v3, "Hide developer status"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
@@ -1263,7 +1476,7 @@
 .end method
 
 .method public static buildUIScreen(Landroidx/preference/PreferenceFragmentCompat;)V
-    .registers 7
+    .registers 8
 
     .line 463
     if-nez p0, :cond_3
@@ -1315,7 +1528,10 @@
     invoke-virtual {p0}, Landroidx/preference/PreferenceScreen;->removeAll()V
 
     .line 474
+    const-string v6, "onerom_personalization_cat"
     const-string v0, "Personalization"
+    invoke-static {v6, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -1354,25 +1570,37 @@
 
     const-string v2, "device_name"
 
+    const-string v6, "unica_device_name_title"
     const-string v3, "Device name"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 507
+    const-string v6, "onerom_visual_perf_cat"
     const-string v0, "Visual & Performance"
+    invoke-static {v6, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
     move-result-object v0
 
     .line 508
+    const-string v6, "onerom_live_blur_summary"
     const-string v4, "Enable real-time background blur effects"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x1
 
     const-string v2, "onerom_live_blur"
 
+    const-string v6, "onerom_live_blur_short_title"
     const-string v3, "Live blur"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
@@ -1439,47 +1667,74 @@
 
     const-string v2, "unica_launcher_anim_type"
 
+    const-string v6, "unica_launcher_anim_type_title"
     const-string v3, "Launcher animation type"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 527
+    const-string v6, "onerom_vulkan_short_summary"
     const-string v4, "Enable Vulkan HWUI render engine"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const/4 v5, 0x1
 
     const-string v2, "onerom_vulkan"
 
+    const-string v6, "onerom_vulkan_short_title"
     const-string v3, "Vulkan rendering"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     const/4 v5, 0x0
 
     .line 528
+    const-string v6, "onerom_max_refresh_summary"
     const-string v4, "Enforce 60Hz constant display refresh"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "onerom_max_refresh_rate"
 
+    const-string v6, "onerom_max_refresh_short_title"
     const-string v3, "Force max refresh rate"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 529
+    const-string v6, "onerom_boot_sound_summary"
     const-string v4, "Play audio chime on device startup"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "onerom_boot_sound"
 
+    const-string v6, "onerom_boot_sound_short_title"
     const-string v3, "Boot sound"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
     .line 530
+    const-string v6, "onerom_fullscreen_aod_summary"
     const-string v4, "Show lock screen wallpaper on Always On Display"
+    invoke-static {v6, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     const-string v2, "aod_show_lockscreen_wallpaper"
 
+    const-string v6, "onerom_fullscreen_aod_title"
     const-string v3, "Fullscreen AOD"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addSwitch(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)Landroidx/preference/SecSwitchPreference;
 
@@ -1487,7 +1742,7 @@
 .end method
 
 .method public static buildUnicaScreen(Landroidx/preference/PreferenceFragmentCompat;)V
-    .registers 10
+    .registers 11
 
     .line 339
     if-nez p0, :cond_3
@@ -1589,7 +1844,10 @@
     invoke-virtual {p0, v2}, Landroidx/preference/PreferenceScreen;->addPreference(Landroidx/preference/Preference;)Z
 
     .line 372
+    const-string v9, "onerom_about_category_title"
     const-string v0, "About"
+    invoke-static {v9, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -1602,7 +1860,10 @@
 
     const-string v2, "unica_rom_version"
 
+    const-string v9, "unica_rom_version_title"
     const-string v3, "ROM version"
+    invoke-static {v9, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const-string v4, "Delta 9.0.2.0"
 
@@ -1624,7 +1885,10 @@
     move-result-object v4
 
     .line 381
+    const-string v9, "onerom_device_codename_title"
     const-string v3, "Device Codename"
+    invoke-static {v9, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v5, 0x0
 
@@ -1633,7 +1897,10 @@
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 384
+    const-string v9, "onerom_system_category_title"
     const-string v0, "System"
+    invoke-static {v9, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -1723,14 +1990,23 @@
 
     const-string v2, "onerom_multi_user"
 
+    const-string v9, "onerom_multi_user_title"
     const-string v3, "Multi-User"
+    invoke-static {v9, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
+    const-string v9, "onerom_multi_user_summary"
     const-string v4, "Manage multiple user accounts and profiles"
+    invoke-static {v9, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
     invoke-static/range {v0 .. v5}, Lcom/android/settings/OneROMHelper;->addPreference(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/preference/Preference$OnPreferenceClickListener;)Landroidx/preference/Preference;
 
     .line 423
+    const-string v9, "onerom_extra_options_category_title"
     const-string v0, "Extra options"
+    invoke-static {v9, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     invoke-static {p0, v1, v0}, Lcom/android/settings/OneROMHelper;->addCategory(Landroidx/preference/PreferenceGroup;Landroid/content/Context;Ljava/lang/String;)Landroidx/preference/PreferenceCategory;
 
@@ -1745,7 +2021,10 @@
 
     const-string v4, "UI"
 
+    const-string v9, "onerom_ui_settings_summary"
     const-string v5, "User interface modifications"
+    invoke-static {v9, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
 
     move-object v2, v1
 
@@ -1805,9 +2084,15 @@
 
     const-string v3, "unica_spoof_settings"
 
+    const-string v9, "onerom_spoof_short_title"
     const-string v4, "Spoofing"
+    invoke-static {v9, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
+    const-string v9, "onerom_spoof_settings_summary"
     const-string v5, "Device and system spoofing"
+    invoke-static {v9, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
 
     move-object v8, v2
 
@@ -1867,9 +2152,15 @@
 
     const-string v3, "unica_extra_settings"
 
+    const-string v9, "onerom_extra_short_title"
     const-string v4, "Extra"
+    invoke-static {v9, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
 
+    const-string v9, "onerom_extra_settings_summary"
     const-string v5, "Additional system tweaks and controls"
+    invoke-static {v9, v5}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
 
     move-object v8, v2
 
@@ -2928,7 +3219,7 @@
 .end method
 
 .method public static showRebootDialog(Landroid/content/Context;)V
-    .registers 5
+    .registers 6
 
     if-nez p0, :cond_0
     return-void
@@ -2937,22 +3228,37 @@
     const/4 v0, 0x4
     new-array v1, v0, [Ljava/lang/String;
     const/4 v2, 0x0
+    const-string v4, "unica_menu_item_reboot_title"
     const-string v3, "Reboot"
+    invoke-static {v4, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
     aput-object v3, v1, v2
     const/4 v2, 0x1
+    const-string v4, "onerom_quick_reboot_title"
     const-string v3, "Quick Reboot"
+    invoke-static {v4, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
     aput-object v3, v1, v2
     const/4 v2, 0x2
+    const-string v4, "onerom_recovery_title"
     const-string v3, "Recovery"
+    invoke-static {v4, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
     aput-object v3, v1, v2
     const/4 v2, 0x3
+    const-string v4, "onerom_download_title"
     const-string v3, "Download"
+    invoke-static {v4, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
     aput-object v3, v1, v2
 
     new-instance v0, Lcom/android/settings/OneROMHelper$RebootCallback;
     invoke-direct {v0, p0}, Lcom/android/settings/OneROMHelper$RebootCallback;-><init>(Landroid/content/Context;)V
 
+    const-string v4, "unica_menu_reboot_title"
     const-string v2, "Reboot options"
+    invoke-static {v4, v2}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v2
     invoke-static {p0, v2, v1, v0}, Lcom/android/settings/OneROMHelper;->showChoiceDialog(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/String;Lcom/android/settings/OneROMHelper$DialogCallback;)V
     return-void
 .end method
@@ -3014,7 +3320,7 @@
 .end method
 
 .method public static applyBixbyCustomization(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 8
+    .locals 9
 
     if-eqz p0, :cond_exit
     if-eqz p1, :cond_exit
@@ -3052,7 +3358,10 @@
     :cond_goto_key_done
     :goto_key_done
 
+    const-string v8, "onerom_bixby_action_voice"
     const-string v1, "Voice assistant"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_cam
@@ -3060,7 +3369,10 @@
     goto :goto_action_done
 
     :cond_c_cam
+    const-string v8, "onerom_bixby_action_camera"
     const-string v1, "Camera"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_torch
@@ -3068,7 +3380,10 @@
     goto :goto_action_done
 
     :cond_c_torch
+    const-string v8, "onerom_bixby_action_flashlight"
     const-string v1, "Flashlight"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_ss
@@ -3076,7 +3391,10 @@
     goto :goto_action_done
 
     :cond_c_ss
+    const-string v8, "onerom_bixby_action_screenshot"
     const-string v1, "Screenshot"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_powe
@@ -3084,7 +3402,10 @@
     goto :goto_action_done
 
     :cond_c_powe
+    const-string v8, "onerom_bixby_action_power"
     const-string v1, "Power menu"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_ringer
@@ -3108,7 +3429,10 @@
     goto :goto_action_done
 
     :cond_c_routines
+    const-string v8, "onerom_bixby_action_routines"
     const-string v1, "Modes and Routines"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_app

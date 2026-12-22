@@ -41,14 +41,20 @@
 
 # virtual methods
 .method public onPreferenceClick(Landroidx/preference/Preference;)Z
-    .registers 4
+    .registers 5
 
     .line 451
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$19;->val$context:Landroid/content/Context;
 
     const-string v0, "io.mesalabs.unica.settings.extra.ExtraSettingsFragment"
 
+    const-string v2, "onerom_extra_options_category_title"
+
     const-string v1, "Extra options"
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-static {p1, v0, v1}, Lcom/android/settings/OneROMHelper;->openSubSettings(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 

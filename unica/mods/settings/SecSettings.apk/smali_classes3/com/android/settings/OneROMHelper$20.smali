@@ -41,7 +41,7 @@
 
 # virtual methods
 .method public onPreferenceClick(Landroidx/preference/Preference;)Z
-    .registers 6
+    .registers 7
 
     .line 480
     iget-object v0, p0, Lcom/android/settings/OneROMHelper$20;->val$context:Landroid/content/Context;
@@ -64,7 +64,13 @@
 
     invoke-direct {v2, p0, v3, p1}, Lcom/android/settings/OneROMHelper$20$1;-><init>(Lcom/android/settings/OneROMHelper$20;Landroid/content/Context;Landroidx/preference/Preference;)V
 
+    const-string v4, "onerom_custom_device_name_dialog"
+
     const-string p1, "Custom Device Name"
+
+    invoke-static {v4, p1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     invoke-static {v0, p1, v1, v2}, Lcom/android/settings/OneROMHelper;->-$$Nest$smshowTextEditDialog(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/android/settings/OneROMHelper$DialogCallback;)V
 
