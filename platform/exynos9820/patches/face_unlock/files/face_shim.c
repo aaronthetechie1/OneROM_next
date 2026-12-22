@@ -152,3 +152,21 @@ __attribute__((constructor)) static void init_shim(void) {
         *got_slot = (void*)shim_setPreviewTarget;
     }
 }
+
+typedef int (*pthread_mutex_destroy_fn)(void* mutex);
+static pthread_mutex_destroy_fn real_pthread_mutex_destroy = NULL;
+
+int pthread_mutex_destroy(void* mutex) {
+    if (!real_pthread_mutex_destroy) {
+        void* libc = dlopen("libc.so", 1);
+        if (libc) {
+            real_pthread_mutex_destroy = (pthread_mutex_destroy_fn)dlsym(libc, "pthread_mutex_destroy");
+        }
+    }
+    if (!mutex) return 22;
+    unsigned int state = *(volatile unsigned int*)mutex;
+    if ((state & 0x3fffU) == 0x3fffU) {
+        return 0;
+    }
+    return real_pthread_mutex_destroy ? real_pthread_mutex_destroy(mutex) : 0;
+}
