@@ -97,14 +97,14 @@
     :cond_unofficial
     const-string v2, "onerom_warn_unofficial"
 
-    const-string v8, "onerom_warn_unofficial_title"
+    const-string v7, "onerom_warn_unofficial_title"
     const-string v3, "Unofficial build"
-    invoke-static {v8, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v3
 
-    const-string v8, "onerom_warn_unofficial_summary"
+    const-string v7, "onerom_warn_unofficial_summary"
     const-string v4, "This ROM was not built with official OneROM keys. Given support is limited."
-    invoke-static {v8, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v4
 
     const/4 v5, 0x0
@@ -151,14 +151,14 @@
     :cond_debug
     const-string v2, "onerom_warn_debug"
 
-    const-string v8, "onerom_warn_debug_title"
+    const-string v7, "onerom_warn_debug_title"
     const-string v3, "Debug build"
-    invoke-static {v8, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v3
 
-    const-string v8, "onerom_warn_debug_summary"
+    const-string v7, "onerom_warn_debug_summary"
     const-string v4, "This is a debug build for development purposes only and may contain bugs."
-    invoke-static {v8, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v4
 
     const/4 v5, 0x0
@@ -192,14 +192,14 @@
 
     const-string v2, "onerom_warn_beta"
 
-    const-string v8, "onerom_warn_beta_title"
+    const-string v7, "onerom_warn_beta_title"
     const-string v3, "Beta build"
-    invoke-static {v8, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v3
 
-    const-string v8, "onerom_warn_beta_summary"
+    const-string v7, "onerom_warn_beta_summary"
     const-string v4, "This is a beta build and may contain bugs."
-    invoke-static {v8, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v7, v4}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v4
 
     const/4 v5, 0x0
