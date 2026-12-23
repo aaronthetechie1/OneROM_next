@@ -46,7 +46,7 @@
     .line 613
     iget-object p1, p0, Lcom/android/settings/OneROMHelper$26;->val$context:Landroid/content/Context;
 
-    const-string v0, "userspace"
+    const-string v0, "zygote"
 
     invoke-static {p1, v0}, Lcom/android/settings/OneROMHelper;->-$$Nest$smrebootDevice(Landroid/content/Context;Ljava/lang/String;)V
 

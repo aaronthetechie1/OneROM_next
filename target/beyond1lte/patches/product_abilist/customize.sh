@@ -309,3 +309,13 @@ DELETE_FROM_WORK_DIR "system" "system/etc/init/fabric_crypto.rc"
 DELETE_FROM_WORK_DIR "system" "system/etc/vintf/manifest/fabric_crypto_manifest.xml"
 DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.fkeymaster-V1-cpp.so"
 DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.fkeymaster-V1-ndk.so"
+
+# Install hall.idc for S10/S10+ cover auto-wake/sleep
+mkdir -p "$WORK_DIR/system/system/usr/idc" "$WORK_DIR/vendor/usr/idc"
+cp -f "$MODPATH/system/usr/idc/hall.idc" "$WORK_DIR/system/system/usr/idc/hall.idc"
+cp -f "$MODPATH/vendor/usr/idc/hall.idc" "$WORK_DIR/vendor/usr/idc/hall.idc"
+SET_METADATA "system" "usr/idc" 0 0 755 "u:object_r:system_file:s0"
+SET_METADATA "system" "usr/idc/hall.idc" 0 0 644 "u:object_r:system_file:s0"
+SET_METADATA "vendor" "usr" 0 0 755 "u:object_r:vendor_file:s0"
+SET_METADATA "vendor" "usr/idc" 0 0 755 "u:object_r:vendor_file:s0"
+SET_METADATA "vendor" "usr/idc/hall.idc" 0 0 644 "u:object_r:vendor_file:s0"
