@@ -274,4 +274,9 @@
     <string name="onerom_changelog_9020_system_summary">Fixed Mobile Hotspot dnsmasq on Linux 4.14, re-enabled KnoxPatch for S721BXXSGEZK1, disabled uffd_gc to prevent HeapTaskDaemon crashes, and added One UI 9.5 Emojis toggle.</string>
     <string name="onerom_changelog_9020_settings_title">Settings, Bixby &amp; Localisation</string>
     <string name="onerom_changelog_9020_settings_summary">Switched to 9.5-style OneROM Settings with animated banner, fixed Search &amp; Quick Reboot crashes, expanded Bixby key actions (Routines &amp; custom app picker), and added German localisation.</string>
+    <string name="onerom_later">Later</string>
+    <string name="onerom_vulkan_reboot_msg">A device restart is required to apply the Vulkan rendering change.</string>
+    <string name="onerom_manual_restart">Please restart your device manually.</string>
+    <string name="onerom_source">Source</string>
+    <string name="onerom_credits_dialog_title">OneROM Delta 9.0.2.0 - Credits</string>
 </resources>

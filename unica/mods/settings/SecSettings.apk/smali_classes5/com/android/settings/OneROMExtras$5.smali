@@ -75,7 +75,13 @@
     .line 646
     iget-object p1, p0, Lcom/android/settings/OneROMExtras$5;->val$ctx:Landroid/content/Context;
 
+    const-string v0, "onerom_manual_restart"
+
     const-string p2, "Please restart your device manually."
+
+    invoke-static {v0, p2}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p2
 
     const/4 v0, 0x0
 

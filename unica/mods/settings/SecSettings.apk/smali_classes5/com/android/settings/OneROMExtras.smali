@@ -643,21 +643,39 @@
 
     invoke-direct {v1, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
+    const-string v2, "onerom_restart_sysui_title"
+
     const-string p0, "Restart System UI"
+
+    invoke-static {v2, p0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     .line 669
     invoke-virtual {v1, p0}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
+    const-string v2, "onerom_restart_sysui_msg"
+
     const-string v1, "Restart System UI now to apply the status bar Headline pill change?"
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     .line 670
     invoke-virtual {p0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
+    const-string v2, "onerom_restart_now"
+
     const-string v1, "Restart now"
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     new-instance v2, Lcom/android/settings/OneROMExtras$6;
 
@@ -668,7 +686,13 @@
 
     move-result-object p0
 
+    const-string v1, "onerom_later"
+
     const-string p1, "Later"
+
+    invoke-static {v1, p1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
 
     .line 683
     invoke-virtual {p0, p1, v0}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
@@ -819,7 +843,13 @@
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
     .line 119
+    const-string v2, "onerom_credits_dialog_title"
+
     const-string v1, "OneROM Delta 9.0.2.0 - Credits"
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
@@ -848,14 +878,26 @@
     invoke-direct {v1, p0}, Lcom/android/settings/OneROMExtras$2;-><init>(Landroid/content/Context;)V
 
     .line 127
+    const-string v2, "onerom_source"
+
     const-string p0, "Source"
+
+    invoke-static {v2, p0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     invoke-virtual {v0, p0, v1}, Landroid/app/AlertDialog$Builder;->setNeutralButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
     .line 133
+    const-string v1, "onerom_beta_close"
+
     const-string v0, "Close"
+
+    invoke-static {v1, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     const/4 v1, 0x0
 
@@ -919,21 +961,39 @@
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
+    const-string v2, "unica_dialog_reboot_title"
+
     const-string v1, "Restart required"
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     .line 637
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
+    const-string v2, "onerom_vulkan_reboot_msg"
+
     const-string v1, "A device restart is required to apply the Vulkan rendering change."
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     .line 638
     invoke-virtual {v0, v1}, Landroid/app/AlertDialog$Builder;->setMessage(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v0
 
+    const-string v2, "onerom_restart_now"
+
     const-string v1, "Restart now"
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     new-instance v2, Lcom/android/settings/OneROMExtras$5;
 
@@ -944,7 +1004,13 @@
 
     move-result-object p0
 
+    const-string v1, "onerom_later"
+
     const-string v0, "Later"
+
+    invoke-static {v1, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     .line 650
     const/4 v1, 0x0
