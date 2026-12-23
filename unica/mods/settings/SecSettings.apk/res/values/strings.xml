@@ -279,4 +279,13 @@
     <string name="onerom_manual_restart">Please restart your device manually.</string>
     <string name="onerom_source">Source</string>
     <string name="onerom_credits_dialog_title">OneROM Delta 9.0.2.0 - Credits</string>
+    <string name="onerom_bixby_action_ringer">Mute / Vibrate / Sound</string>
+    <string name="onerom_bixby_action_mute">Mute / Sound toggle</string>
+    <string name="onerom_bixby_custom_app_prefix">Custom app (</string>
+    <string name="onerom_cannot_open_prefix">Cannot open </string>
+    <string name="onerom_ksu_active">KernelSU Active</string>
+    <string name="onerom_ksu_active_toast">KernelSU Next is active in kernel (Kprobes mode)</string>
+    <string name="onerom_easter_egg_prefix">OneROM Easter Egg in </string>
+    <string name="onerom_easter_egg_suffix"> taps</string>
+    <string name="onerom_donate_paypal">Donate (PayPal)</string>
 </resources>

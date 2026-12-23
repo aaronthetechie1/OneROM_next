@@ -19,6 +19,17 @@
 
     invoke-virtual {p1}, Landroidx/preference/Preference;->getKey()Ljava/lang/String;
     move-result-object p1
+    const-string v0, "onerom_build_date"
+    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    move-result v0
+    if-eqz v0, :check_ksu
+
+    iget-object p0, p0, Lcom/android/settingslib/core/AbstractPreferenceController;->mContext:Landroid/content/Context;
+    invoke-static {p0}, Lcom/android/settings/OneROMExtras;->onBuildDateClick(Landroid/content/Context;)V
+    const/4 p0, 0x1
+    return p0
+
+    :check_ksu
     const-string v0, "onerom_ksu_version"
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result p1
@@ -134,8 +145,11 @@
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :fingerprint
-    const-string v0, "ro.bootloader"
+    const-string v0, "onerom_unknown"
     const-string v1, "Unknown"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    const-string v0, "ro.bootloader"
     invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v0
     return-object v0
@@ -145,8 +159,11 @@
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :ksu_mode
-    const-string v0, "ro.build.fingerprint"
+    const-string v0, "onerom_unknown"
     const-string v1, "Unknown"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    const-string v0, "ro.build.fingerprint"
     invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v0
     return-object v0

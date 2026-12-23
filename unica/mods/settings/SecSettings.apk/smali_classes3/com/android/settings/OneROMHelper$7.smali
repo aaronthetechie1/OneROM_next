@@ -48,7 +48,13 @@
 
     const-string v0, "io.github.tiann.kernelsu"
 
-    const-string v1, "KernelSU Next v1.0.5 is active in kernel (Kprobes mode)"
+    const-string v1, "onerom_ksu_active_toast"
+
+    const-string v2, "KernelSU Next is active in kernel (Kprobes mode)"
+
+    invoke-static {v1, v2}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     const-string v2, "com.rifsxd.ksunext"
 

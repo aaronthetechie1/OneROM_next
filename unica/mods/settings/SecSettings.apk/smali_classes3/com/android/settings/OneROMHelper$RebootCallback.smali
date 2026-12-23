@@ -20,7 +20,10 @@
     return-void
 
     :cond_0
+    const-string v1, "onerom_recovery_title"
     const-string v0, "Recovery"
+    invoke-static {v1, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-eqz v0, :cond_rec
@@ -30,7 +33,10 @@
     return-void
 
     :cond_rec
+    const-string v1, "onerom_download_title"
     const-string v0, "Download"
+    invoke-static {v1, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-eqz v0, :cond_dl
@@ -40,7 +46,10 @@
     return-void
 
     :cond_dl
+    const-string v1, "onerom_quick_reboot_title"
     const-string v0, "Quick Reboot"
+    invoke-static {v1, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-eqz v0, :cond_quick

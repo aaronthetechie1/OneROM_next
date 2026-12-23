@@ -161,9 +161,15 @@
 
     .line 40
     :try_start_c
-    const-string v0, "ro.serialno"
+    const-string v0, "onerom_unknown"
 
     const-string v3, "Unknown"
+
+    invoke-static {v0, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v0, "ro.serialno"
 
     invoke-static {v0, v3}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 

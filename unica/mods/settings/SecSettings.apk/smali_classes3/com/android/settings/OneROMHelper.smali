@@ -548,13 +548,19 @@
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_ringer"
     const-string v3, "Mute / Vibrate / Sound"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x5
 
     aput-object v3, v2, v4
 
+    const-string v6, "onerom_bixby_action_mute"
     const-string v3, "Mute / Sound toggle"
+    invoke-static {v6, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
     const/4 v4, 0x6
 
@@ -2600,7 +2606,10 @@
     nop
 
     .line 706
-    const-string v0, "KernelSU Active"
+    const-string v0, "onerom_ksu_active"
+    const-string v1, "KernelSU Active"
+    invoke-static {v0, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
 
     return-object v0
 .end method
@@ -2767,11 +2776,14 @@
     :catch_24
     move-exception p1
 
+    const-string v0, "onerom_cannot_open_prefix"
+    const-string p1, "Cannot open "
+    invoke-static {v0, p1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v0, "Cannot open "
 
     invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -2933,9 +2945,13 @@
     const/4 v1, 0x4
     invoke-virtual {v0, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
     move-result-object v1
+    const-string v2, "onerom_bixby_custom_app_prefix"
+    const-string v3, "Custom app ("
+    invoke-static {v2, v3}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
+
     new-instance v2, Ljava/lang/StringBuilder;
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
-    const-string v3, "Custom app ("
     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v2, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     const-string v1, ")"
@@ -3413,7 +3429,10 @@
     goto :goto_action_done
 
     :cond_c_ringer
+    const-string v8, "onerom_bixby_action_ringer"
     const-string v1, "Mute / Vibrate / Sound"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_mute
@@ -3421,7 +3440,10 @@
     goto :goto_action_done
 
     :cond_c_mute
+    const-string v8, "onerom_bixby_action_mute"
     const-string v1, "Mute / Sound toggle"
+    invoke-static {v8, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
     invoke-virtual {v1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :cond_c_routines

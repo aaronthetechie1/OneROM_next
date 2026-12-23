@@ -278,4 +278,13 @@
     <string name="onerom_manual_restart">Bitte starte dein Gerät manuell neu.</string>
     <string name="onerom_source">Quellcode</string>
     <string name="onerom_credits_dialog_title">OneROM Delta 9.0.2.0 - Mitwirkende</string>
+    <string name="onerom_bixby_action_ringer">Stumm / Vibrieren / Ton</string>
+    <string name="onerom_bixby_action_mute">Stumm / Ton umschalten</string>
+    <string name="onerom_bixby_custom_app_prefix">Benutzerdefinierte App (</string>
+    <string name="onerom_cannot_open_prefix">Öffnen nicht möglich: </string>
+    <string name="onerom_ksu_active">KernelSU aktiv</string>
+    <string name="onerom_ksu_active_toast">KernelSU Next ist im Kernel aktiv (Kprobes-Modus)</string>
+    <string name="onerom_easter_egg_prefix">OneROM Easter Egg in </string>
+    <string name="onerom_easter_egg_suffix"> Tipps</string>
+    <string name="onerom_donate_paypal">Spenden (PayPal)</string>
 </resources>

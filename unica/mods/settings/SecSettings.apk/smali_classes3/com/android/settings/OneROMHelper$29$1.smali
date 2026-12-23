@@ -45,7 +45,13 @@
 .method public onValue(Ljava/lang/String;)V
     .registers 5
 
+    const-string v1, "onerom_bixby_action_custom_app"
+
     const-string v0, "Custom app"
+
+    invoke-static {v1, v0}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 

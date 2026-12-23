@@ -472,11 +472,17 @@
 
     sub-int/2addr v1, v0
 
+    const-string v0, "onerom_easter_egg_prefix"
+
+    const-string v2, "OneROM Easter Egg in "
+
+    invoke-static {v0, v2}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    const-string v2, "OneROM Easter Egg in "
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -486,7 +492,13 @@
 
     move-result-object v0
 
+    const-string v2, "onerom_easter_egg_suffix"
+
     const-string v1, " taps"
+
+    invoke-static {v2, v1}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
 
     invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -867,7 +879,13 @@
     invoke-direct {v1, p0}, Lcom/android/settings/OneROMExtras$3;-><init>(Landroid/content/Context;)V
 
     .line 121
+    const-string v1, "onerom_donate_paypal"
+
     const-string v2, "Donate (PayPal)"
+
+    invoke-static {v1, v2}, Lio/mesalabs/unica/utils/Utils;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-virtual {v0, v2, v1}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
