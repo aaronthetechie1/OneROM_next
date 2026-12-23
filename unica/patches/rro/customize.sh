@@ -14,7 +14,7 @@ fi
 DECODE_APK "product" "overlay/SystemUI__${SYSTEM_NAME}__auto_generated_rro_product.apk"
 sed -i -e "/config_enableRoundedCorner/d" "$APKTOOL_DIR/product/overlay/SystemUI__${SYSTEM_NAME}__auto_generated_rro_product.apk/res/values/bools.xml"
 if [ -f "$APKTOOL_DIR/product/overlay/SystemUI__${SYSTEM_NAME}__auto_generated_rro_product.apk/res/values/dimens.xml" ]; then
-    sed -i -E 's/(<dimen name="hover_system_icons_container_padding_end">)[^<]+(<\/dimen>)/\136.5dp\2/' \
+    sed -i -E 's/(<dimen name="hover_system_icons_container_padding_end">)[^<]+(<\/dimen>)/\10.0dp\2/' \
         "$APKTOOL_DIR/product/overlay/SystemUI__${SYSTEM_NAME}__auto_generated_rro_product.apk/res/values/dimens.xml"
 fi
 rm "$APKTOOL_DIR/product/overlay/SystemUI__${SYSTEM_NAME}__auto_generated_rro_product.apk/res/values/public.xml"
