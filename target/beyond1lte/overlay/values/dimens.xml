@@ -18,5 +18,5 @@
     <dimen name="status_bar_camera_side_padding">0.5mm</dimen>
     <dimen name="status_bar_camera_top_margin">2.65mm</dimen>
     <dimen name="status_bar_height_portrait">6.8688965mm</dimen>
-    <dimen name="status_bar_indicator_corner_padding">1.5mm</dimen>
+    <dimen name="status_bar_indicator_corner_padding">5.4384155mm</dimen>
 </resources>
