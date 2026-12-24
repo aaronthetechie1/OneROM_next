@@ -190,6 +190,8 @@
     <local name="SUPPORT_PHOTO_NIGHT" value="true"/>
 
     <local name="SUPPORT_NIGHT_CAPTURE_STOP" value="true"/>
+    <local name="SUPPORT_NIGHT_MODE_REAR_LENS" value="true"/>
+    <local name="SUPPORT_NIGHT_MODE_ZOOM" value="true"/>
 	
     <local name="SUPPORT_NIGHT_BEAUTY" value = "true"/>
 
